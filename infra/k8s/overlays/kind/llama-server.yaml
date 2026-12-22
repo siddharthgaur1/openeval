@@ -53,15 +53,22 @@ spec:
       containers:
         - name: llama-server
           image: ghcr.io/ggml-org/llama.cpp:server-b13597@sha256:717b514ae769fce39288dcc6eec8f19314d19e8339020881beae7fce03e6928e
-          args:
-            - --model=/models/model.gguf
-            - --alias=qwen2.5-0.5b-instruct
-            - --host=0.0.0.0
-            - --port=8080
-            - --threads=2
+          args: # llama.cpp doesn't accept --flag=value
+            - --model
+            - /models/model.gguf
+            - --alias
+            - qwen2.5-0.5b-instruct
+            - --host
+            - 0.0.0.0
+            - --port
+            - "8080"
+            - --threads
+            - "2"
             # 4 requests decoded together, each with 8192 / 4 = 2048 tokens of context.
-            - --parallel=4
-            - --ctx-size=8192
+            - --parallel
+            - "4"
+            - --ctx-size
+            - "8192"
           ports:
             - {name: http, containerPort: 8080}
           startupProbe: # /health answers 503 until the model is loaded
