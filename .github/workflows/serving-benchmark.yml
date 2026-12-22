@@ -1,0 +1,86 @@
+name: LLM serving benchmark
+
+on:
+  workflow_dispatch:
+    inputs:
+      repeats:
+        description: Repeats per quantization
+        default: "3"
+  pull_request:
+    paths: &paths
+      - .github/workflows/serving-benchmark.yml
+      - bench/serving_bench.py
+      - bench/tasks.jsonl
+      - bench/fetch_model.sh
+  push:
+    branches: ["claude/**"]
+    paths: *paths
+
+permissions:
+  contents: read
+
+concurrency:
+  group: serving-benchmark-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  LLAMA_IMAGE: ghcr.io/ggml-org/llama.cpp:server-b13597@sha256:717b514ae769fce39288dcc6eec8f19314d19e8339020881beae7fce03e6928e
+  MODEL: qwen2.5-0.5b-instruct
+  # Changing the order between repeats spreads any warm-up or noisy-neighbour effect.
+  QUANTS: fp16 q8_0 q4_k_m
+  REPEATS: ${{ inputs.repeats || '3' }}
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Committed results match their raw JSON
+        run: |
+          if [ -f bench/RESULTS.md ]; then
+            python3 bench/serving_bench.py report bench/results/*.json | diff bench/RESULTS.md -
+          fi
+
+      - uses: actions/cache@v4
+        with:
+          path: models
+          key: gguf-${{ hashFiles('bench/fetch_model.sh') }}
+
+      - name: Download models (checksums verified)
+        run: for q in $QUANTS; do bench/fetch_model.sh "$q" models; done
+
+      # All quantizations run on this one runner: a job matrix would give each its own
+      # machine, and GitHub's runners don't all have the same CPU.
+      - name: Benchmark
+        run: |
+          mkdir -p results
+          docker pull -q "$LLAMA_IMAGE"
+          lscpu
+          for repeat in $(seq "$REPEATS"); do
+            order=$QUANTS
+            [ $((repeat % 2)) = 0 ] && order=$(echo $QUANTS | tr ' ' '\n' | tac | xargs)
+            for quant in $order; do
+              file=$MODEL-$quant.gguf
+              docker run -d --name llama -p 8080:8080 -v "$PWD/models:/models:ro" "$LLAMA_IMAGE" \
+                --model "/models/$file" --alias "$MODEL" --host 0.0.0.0 --threads 4 --parallel 4 --ctx-size 8192
+              curl -sf --retry 60 --retry-delay 1 --retry-all-errors http://localhost:8080/health
+              python3 bench/serving_bench.py run --base-url http://localhost:8080/v1 --model "$MODEL" \
+                --label "$quant" --repeat "$repeat" --out "results/$quant-r$repeat.json" \
+                --meta "Model=Qwen/Qwen2.5-0.5B-Instruct-GGUF" "Server=llama.cpp server-b13597, 4 threads, 4 slots" \
+                       "File size (MB)=$(($(stat -c %s "models/$file") / 1000000))"
+              docker rm -f llama
+            done
+          done
+
+      - name: Report
+        run: |
+          python3 bench/serving_bench.py report results/*.json | tee results/RESULTS.md
+          cat results/RESULTS.md >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: serving-benchmark
+          path: results/
