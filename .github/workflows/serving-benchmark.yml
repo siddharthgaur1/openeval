@@ -70,7 +70,7 @@ jobs:
                 --label "$quant" --repeat "$repeat" --out "results/$quant-r$repeat.json" \
                 --meta "Model=Qwen/Qwen2.5-0.5B-Instruct-GGUF" "Server=llama.cpp server-b13597, 4 threads, 4 slots" \
                        "File size (MB)=$(($(stat -c %s "models/$file") / 1000000))"
-              docker logs llama 2>&1 | grep -m1 system_info || true # which CPU features were used
+              docker logs llama 2>&1 | grep -m3 -E 'AMX|AVX' || true # which CPU features were used
               docker rm -f llama
             done
           done
@@ -79,6 +79,10 @@ jobs:
         run: |
           python3 bench/serving_bench.py report results/*.json | tee results/RESULTS.md
           cat results/RESULTS.md >> "$GITHUB_STEP_SUMMARY"
+          echo "::group::Raw results (one line per file) and checksums"
+          for f in results/*.json; do echo "RAW $(basename "$f") $(cat "$f")"; done
+          sha256sum results/*
+          echo "::endgroup::"
 
       - uses: actions/upload-artifact@v4
         if: always()

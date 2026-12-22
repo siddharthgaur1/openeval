@@ -67,7 +67,7 @@ def chat(base_url, model, prompt, max_tokens, fixed_length):
                     first = first or last
     if first is None or tokens is None:
         raise RuntimeError("the server streamed no content or no usage")
-    return {"ttft_s": first, "latency_s": last, "tokens": tokens, "text": text}
+    return {"ttft_s": round(first, 6), "latency_s": round(last, 6), "tokens": tokens, "text": text}
 
 
 def load_level(base_url, model, concurrency, requests, max_tokens):
@@ -149,7 +149,7 @@ def run(args):
         "levels": levels,
         "quality": quality(args.base_url, args.model, args.tasks),
     }
-    Path(args.out).write_text(json.dumps(result, indent=1) + "\n")
+    Path(args.out).write_text(json.dumps(result) + "\n")
     errors = [e for level in levels for e in level["errors"]]
     if errors:
         sys.exit(f"{len(errors)} requests failed, first: {errors[0]}")
