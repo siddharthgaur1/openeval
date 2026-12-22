@@ -250,6 +250,29 @@ Requires `OPENEVAL_API_KEY` (and your real provider key) set in `infra/.env`; se
   Grafana (pre-provisioned dashboards in `infra/grafana/dashboards/`) + Flower (Celery task
   monitoring UI at :5555).
 
+## Kubernetes, tracing and a self-hosted model
+
+One command runs everything on a local [kind](https://kind.sigs.k8s.io) cluster, with no cloud account, API key or
+paid service:
+
+```bash
+infra/k8s/up.sh   # needs docker, kind, kubectl
+```
+
+- **Kustomize deployment** of API, worker, frontend, Postgres and Redis: non-root, read-only filesystems, probes,
+  and migrations in a Job that the other pods wait for.
+- **KEDA** scales the workers on queue length. In [this CI run](https://github.com/siddharthgaur1/openeval/actions/runs/51133994525)
+  40 queued eval runs took the workers from 1 to 3 and back. One worker was terminated mid-job and no run was lost.
+- **OpenTelemetry**: one trace follows an eval run from the API through Celery to each model call, viewable in Jaeger.
+  Off by default, and never contains prompts, completions or keys.
+- **llama.cpp** serves the model on CPU, used through LiteLLM like any other provider.
+- **Serving benchmark** (`bench/`): time to first token, throughput, latency under load and accuracy for three
+  quantizations of one model. The smallest file was neither the fastest under load nor as accurate: [results](bench/RESULTS.md). The [vLLM GPU notebook](bench/vllm_t4_NOT_YET_RUN.ipynb) has
+  not been run yet.
+
+`.github/workflows/k8s-e2e.yml` deploys all of it and asserts on the outcomes. How it works and why it is built this
+way: [docs/KUBERNETES.md](docs/KUBERNETES.md).
+
 ## CI/CD integration
 
 `.github/actions/run-eval` is a composite GitHub Action that triggers an eval run against a
@@ -278,8 +301,8 @@ when you've supplied your own provider key in `infra/.env`.
 ## Project structure
 
 See top of this repo for `backend/` (FastAPI + Celery + SDK), `frontend/` (Next.js),
-`infra/` (docker-compose, k8s starting points, Prometheus scrape config), `evals/`
-(example datasets), `.github/` (CI + PR eval action).
+`infra/` (docker-compose, Kubernetes, Prometheus scrape config), `bench/` (LLM serving benchmark),
+`evals/` (example datasets), `.github/` (CI + PR eval action).
 
 ## Why I built it this way
 
@@ -300,7 +323,7 @@ See top of this repo for `backend/` (FastAPI + Celery + SDK), `frontend/` (Next.
   implemented as GEval rubrics matching RAGAS's published definitions instead of skipping them.
 - **Celery for eval runs, not a background `asyncio.Task`.** Eval jobs can run hundreds of rows
   against a real LLM API and take minutes; that needs to survive an API process restart and be
-  independently scalable (see `infra/k8s/worker/hpa.yaml`), which a request-scoped async task
+  independently scalable (see `infra/k8s/base/worker.yaml`), which a request-scoped async task
   doesn't give you.
 - **SSE for eval progress, not WebSockets.** Progress is one-directional (server → client) and
   HTTP-cacheable/proxy-friendly; a full-duplex socket buys nothing here for real cost.
@@ -336,11 +359,8 @@ pickers backed by `GET /organizations/{id}/members`, not raw user IDs) + Cohen's
 calculator, cost/latency analytics charts, and a Settings page to create/revoke scoped API
 keys.
 
-Stubbed as a starting point only (not production-hardened): `infra/k8s/*.yaml` (secrets
-documented in `infra/k8s/secret.example.yaml` as a template to fill in and apply yourself, or
-better, generate via a real secrets manager — Sealed Secrets / External Secrets Operator /
-SOPS — rather than `kubectl apply` of plaintext `stringData`; the worker HPA needs KEDA
-installed in-cluster — see the comment in `infra/k8s/worker/hpa.yaml`), and the prompt diff
+The Kubernetes deployment (see above) is tested end to end on kind, but has no backups, Ingress, TLS or
+network policies: see its [limitations](docs/KUBERNETES.md#limitations). The prompt diff
 viewer/synthetic-data UI use small dependency-free implementations (a line-diff and manual
 JSON forms) rather than Monaco/react-diff-viewer from the original spec — swap in later if
 richer editing is worth the added JS payload.
