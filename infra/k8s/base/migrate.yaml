@@ -1,0 +1,39 @@
+# Runs `alembic upgrade head` exactly once per deploy. Doing it in the API container (as
+# docker compose does) would make several replicas race to alter the same tables.
+# A Job's pod template is immutable, so delete the old Job before applying a new image:
+#   kubectl -n openeval delete job openeval-migrate --ignore-not-found
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: openeval-migrate
+spec:
+  backoffLimit: 10 # Postgres may still be starting
+  template:
+    metadata:
+      labels: {app: openeval-migrate}
+    spec:
+      restartPolicy: OnFailure
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: migrate
+          image: openeval-backend
+          command: [alembic, upgrade, head]
+          envFrom:
+            - configMapRef: {name: openeval-config}
+            - secretRef: {name: openeval-secrets}
+          resources:
+            requests: {cpu: 50m, memory: 128Mi}
+            limits: {memory: 512Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - {name: tmp, emptyDir: {}}

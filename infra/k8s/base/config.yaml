@@ -1,0 +1,12 @@
+# Non-secret settings shared by API, worker and migration Job. Secrets (DATABASE_URL,
+# JWT_SECRET, provider keys) come from the openeval-secrets Secret, see ../secret.example.yaml.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: openeval-config
+data:
+  REDIS_URL: redis://redis:6379/0
+  JUDGE_MODEL: ollama/llama3
+  DEEPEVAL_TELEMETRY_OPT_OUT: "YES"
+  # The root filesystem is read-only; libraries that insist on writing use /tmp.
+  HOME: /tmp

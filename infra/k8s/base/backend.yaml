@@ -1,0 +1,81 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: openeval-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: openeval-backend}
+  strategy:
+    rollingUpdate: {maxUnavailable: 0} # never drop below 2 ready API pods in a deploy
+  template:
+    metadata:
+      labels: {app: openeval-backend}
+    spec:
+      automountServiceAccountToken: false # the app never talks to the Kubernetes API
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      initContainers:
+        - name: wait-for-migrations
+          image: openeval-backend
+          command: [python, wait_for_migrations.py]
+          envFrom:
+            - configMapRef: {name: openeval-config}
+            - secretRef: {name: openeval-secrets}
+          resources:
+            requests: {cpu: 50m, memory: 128Mi}
+            limits: {memory: 512Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+      containers:
+        - name: backend
+          image: openeval-backend
+          # Not the image's start.sh: that also migrates and runs a worker, which suits
+          # Render's single free container but not a cluster.
+          command: [uvicorn, main:app, --host, 0.0.0.0, --port, "8000"]
+          ports:
+            - {name: http, containerPort: 8000}
+          envFrom:
+            - configMapRef: {name: openeval-config}
+            - secretRef: {name: openeval-secrets}
+          env:
+            - name: POD_NAME
+              valueFrom: {fieldRef: {fieldPath: metadata.name}}
+            - {name: OTEL_RESOURCE_ATTRIBUTES, value: k8s.pod.name=$(POD_NAME)}
+          startupProbe: # imports take several seconds; don't let liveness kill a slow start
+            httpGet: {path: /health, port: http}
+            periodSeconds: 3
+            failureThreshold: 60
+          readinessProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 5
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 20
+            timeoutSeconds: 5
+          resources:
+            requests: {cpu: 100m, memory: 512Mi}
+            limits: {memory: 1Gi} # no CPU limit: throttling only adds latency
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - {name: tmp, emptyDir: {}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: openeval-backend
+spec:
+  selector: {app: openeval-backend}
+  ports:
+    - {name: http, port: 80, targetPort: http}

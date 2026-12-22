@@ -1,0 +1,14 @@
+# Everything OpenEval needs. Expects a Secret named openeval-secrets (../secret.example.yaml)
+# and KEDA in the cluster. Overlays must set the two image names to a real registry and tag.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: openeval
+resources:
+  - namespace.yaml
+  - config.yaml
+  - postgres.yaml
+  - redis.yaml
+  - migrate.yaml
+  - backend.yaml
+  - worker.yaml
+  - frontend.yaml

@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: openeval
+  labels:
+    # The API server rejects any pod here that runs as root, keeps Linux capabilities or
+    # allows privilege escalation. That is why every pod below sets a securityContext.
+    pod-security.kubernetes.io/enforce: restricted
