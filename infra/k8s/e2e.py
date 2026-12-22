@@ -4,7 +4,8 @@
 Proves, by asserting on outcomes rather than on "the pods are up":
   1. an eval run completes against the self-hosted model,
   2. that run is one trace with spans from the API and the worker, and leaks no prompts,
-  3. KEDA adds workers when jobs queue up, removes them afterwards, and no job is lost.
+  3. KEDA adds workers when jobs queue up, removes them afterwards, and no job is
+     lost, not even those of a worker that is terminated while busy.
 """
 
 import json
@@ -131,7 +132,7 @@ def check_scaling(token, project_id, dataset_id):
     wait_for("a single idle worker", lambda: workers() == (1, 1), 120)
     for _ in range(QUEUED_RUNS):
         eval_run(token, dataset_id)
-    start, timeline, done_at = time.monotonic(), [], None
+    start, timeline, done_at, terminated = time.monotonic(), [], None, None
     while True:
         runs = [r for r in api("GET", f"/evals?project_id={project_id}", token=token) if r["dataset_id"] == dataset_id]
         finished = sum(r["status"] in ("completed", "failed") for r in runs)
@@ -139,6 +140,11 @@ def check_scaling(token, project_id, dataset_id):
         if not timeline or sample[1:] != timeline[-1][1:]:
             print("   t=%4ds  queue=%2d  workers=%d  ready=%d  finished=%d" % sample, flush=True)
         timeline.append(sample)
+        if finished >= 3 and not terminated:
+            # What a scale-down does to a pod, but reliably in the middle of a job.
+            terminated = kubectl("get", "pods", "-l", "app=openeval-worker", "-o", "name").split()[0]
+            kubectl("delete", terminated, "--wait=false")
+            print(f"   terminated busy {terminated}")
         if finished == QUEUED_RUNS:
             done_at = done_at or sample[0]
             if sample[2] == 1:

@@ -37,7 +37,7 @@ spec:
             - sh
             - -ec
             - |
-              if echo "$MODEL_SHA256  /models/model.gguf" | sha256sum -c; then exit 0; fi
+              if echo "$MODEL_SHA256  /models/model.gguf" | sha256sum -c 2>/dev/null; then exit 0; fi
               curl -fL --retry 5 --retry-all-errors -sS -o /models/model.part "$MODEL_URL"
               echo "$MODEL_SHA256  /models/model.part" | sha256sum -c
               mv /models/model.part /models/model.gguf
