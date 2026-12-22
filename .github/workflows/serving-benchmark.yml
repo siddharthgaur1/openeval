@@ -26,7 +26,6 @@ concurrency:
 env:
   LLAMA_IMAGE: ghcr.io/ggml-org/llama.cpp:server-b13597@sha256:717b514ae769fce39288dcc6eec8f19314d19e8339020881beae7fce03e6928e
   MODEL: qwen2.5-0.5b-instruct
-  # Changing the order between repeats spreads any warm-up or noisy-neighbour effect.
   QUANTS: fp16 q8_0 q4_k_m
   REPEATS: ${{ inputs.repeats || '3' }}
 
@@ -58,6 +57,7 @@ jobs:
           mkdir -p results
           docker pull -q "$LLAMA_IMAGE"
           lscpu
+          # Every other repeat runs in reverse order, so slow drift doesn't favour one of them.
           for repeat in $(seq "$REPEATS"); do
             order=$QUANTS
             [ $((repeat % 2)) = 0 ] && order=$(echo $QUANTS | tr ' ' '\n' | tac | xargs)
@@ -70,6 +70,7 @@ jobs:
                 --label "$quant" --repeat "$repeat" --out "results/$quant-r$repeat.json" \
                 --meta "Model=Qwen/Qwen2.5-0.5B-Instruct-GGUF" "Server=llama.cpp server-b13597, 4 threads, 4 slots" \
                        "File size (MB)=$(($(stat -c %s "models/$file") / 1000000))"
+              docker logs llama 2>&1 | grep -m1 system_info || true # which CPU features were used
               docker rm -f llama
             done
           done
