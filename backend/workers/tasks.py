@@ -6,6 +6,7 @@ from litellm import completion, completion_cost
 from core.database import SessionLocal
 from core.metrics import eval_jobs_total
 from core.redis import publish_progress
+from core.tracing import llm_span, record_usage
 from models.dataset import Dataset
 from models.eval import EvalResult, EvalRun
 from models.prompt import PromptTemplate
@@ -20,7 +21,9 @@ ROW_MAX_RETRIES = 1
 def _run_single_row(*, eval_run: EvalRun, template, row):
     prompt = render_prompt(template, row.input)
     start = time.perf_counter()
-    response = completion(model=eval_run.target_model, messages=[{"role": "user", "content": prompt}])
+    with llm_span(eval_run.target_model, "target") as span:
+        response = completion(model=eval_run.target_model, messages=[{"role": "user", "content": prompt}])
+        record_usage(span, response)
     latency_ms = (time.perf_counter() - start) * 1000
     output = response.choices[0].message.content or ""
     try:

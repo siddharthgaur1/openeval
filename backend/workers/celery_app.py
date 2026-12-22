@@ -1,13 +1,24 @@
 import os
+from pathlib import Path
 
 from celery import Celery
-from celery.signals import worker_process_shutdown
+from celery.signals import heartbeat_sent, worker_process_shutdown
 
 from core.config import settings
+from core.tracing import setup_celery
 
 celery_app = Celery("openeval", broker=settings.redis_url, backend=settings.redis_url)
 celery_app.conf.task_routes = {"workers.tasks.*": {"queue": "evals"}}
 celery_app.autodiscover_tasks(["workers"])
+setup_celery()  # no-op unless OTEL_EXPORTER_OTLP_ENDPOINT is set
+
+
+@heartbeat_sent.connect
+def _touch_heartbeat_file(**kwargs):
+    """Kubernetes probes read this file's age. A worker has no HTTP port to probe, and
+    `celery inspect ping` would import the whole app on every check."""
+    if path := os.environ.get("WORKER_HEARTBEAT_FILE"):
+        Path(path).touch()
 
 
 @worker_process_shutdown.connect

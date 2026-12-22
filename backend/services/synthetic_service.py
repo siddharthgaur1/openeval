@@ -3,6 +3,8 @@ import re
 
 from litellm import completion
 
+from core.tracing import llm_span, record_usage
+
 VARIATION_PROMPT = """You are generating additional test cases for an LLM evaluation dataset,
 based on the seed examples below. Produce {count} NEW rows that are realistic variations of
 the seeds - same task/domain, different phrasing, different specifics.
@@ -40,7 +42,9 @@ def build_generation_prompt(mode: str, seed_rows: list, count: int) -> str:
 
 def generate_rows(model: str, mode: str, seed_rows: list, count: int) -> list[dict]:
     prompt = build_generation_prompt(mode, seed_rows, count)
-    response = completion(model=model, messages=[{"role": "user", "content": prompt}], temperature=0.8)
+    with llm_span(model, "synthetic") as span:
+        response = completion(model=model, messages=[{"role": "user", "content": prompt}], temperature=0.8)
+        record_usage(span, response)
     text = response.choices[0].message.content or ""
     return _parse_rows(text)
 
