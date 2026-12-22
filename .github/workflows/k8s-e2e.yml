@@ -1,0 +1,52 @@
+name: Kubernetes e2e
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: &paths
+      - .github/workflows/k8s-e2e.yml
+      - infra/k8s/**
+      - backend/**
+      - frontend/**
+      - bench/tasks.jsonl
+  push:
+    branches: ["claude/**"]
+    paths: *paths
+
+permissions:
+  contents: read
+
+concurrency:
+  group: k8s-e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy everything to kind
+        run: infra/k8s/up.sh
+      - name: Assert on outcomes
+        run: python3 -u infra/k8s/e2e.py
+      - name: Deploying again works too (the migration Job is replaced)
+        run: SKIP_BUILD=1 infra/k8s/up.sh
+      - name: Cluster state
+        if: always()
+        run: |
+          mkdir -p e2e-results
+          {
+            kubectl -n openeval get pods,scaledobject,hpa,job,pvc -o wide
+            kubectl -n openeval describe hpa
+            kubectl -n openeval get events --sort-by=.lastTimestamp | tail -60
+          } | tee e2e-results/cluster.txt
+          for app in openeval-migrate openeval-backend openeval-worker openeval-frontend llama-server jaeger; do
+            kubectl -n openeval logs -l app=$app --all-containers --tail=200 > "e2e-results/$app.log" 2>&1 || true
+            echo "--- $app"; tail -n 15 "e2e-results/$app.log"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: k8s-e2e
+          path: e2e-results/
