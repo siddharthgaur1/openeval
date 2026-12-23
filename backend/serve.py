@@ -9,6 +9,7 @@ import gc
 import os
 import signal
 import sys
+import time
 
 
 def run_api() -> None:
@@ -26,38 +27,60 @@ def run_worker() -> None:
     celery_app.worker_main(["worker", "--loglevel=info", "-Q", "evals", "--pool=solo", "--concurrency=1"])
 
 
-def supervise(*targets) -> int:
-    """Run each target in a fork. When one ends or we are told to stop, stop them all."""
-    pids = set()
-    for target in targets:
-        pid = os.fork()
-        if pid == 0:
-            code = 1
-            try:
-                target()
-                code = 0
-            except SystemExit as exc:
-                code = exc.code if isinstance(exc.code, int) else int(exc.code is not None)
-            except BaseException:
-                sys.excepthook(*sys.exc_info())
-            finally:
-                sys.stdout.flush()
-                sys.stderr.flush()
-                os._exit(code)
-        pids.add(pid)
+def _fork(target, delay: float = 0) -> int:
+    pid = os.fork()
+    if pid:
+        return pid
+    code = 1
+    try:
+        signal.signal(signal.SIGTERM, signal.SIG_DFL)  # a restarted child inherits our handlers
+        signal.signal(signal.SIGINT, signal.default_int_handler)
+        time.sleep(delay)
+        target()
+        code = 0
+    except SystemExit as exc:
+        code = exc.code if isinstance(exc.code, int) else int(exc.code is not None)
+    except BaseException:
+        sys.excepthook(*sys.exc_info())
+    finally:
+        sys.stdout.flush()
+        sys.stderr.flush()
+        os._exit(code)
+
+
+def supervise(api, worker, restart_delay: float = 30) -> int:
+    """Run both until the API ends or we are told to stop.
+
+    A worker that ends is started again, and never takes the API down with it: without
+    Redis no evals run, but people can still log in and see their results.
+    """
+    api_pid, worker_pid = _fork(api), _fork(worker)
+    stopping = False
 
     def stop(*_):
-        for pid in pids:
-            os.kill(pid, signal.SIGTERM)
+        nonlocal stopping
+        stopping = True
+        for pid in (api_pid, worker_pid):
+            if pid:
+                os.kill(pid, signal.SIGTERM)
 
     signal.signal(signal.SIGTERM, stop)
     signal.signal(signal.SIGINT, stop)
-    pid, status = os.wait()
-    pids.discard(pid)
-    stop()
-    while pids:
-        pids.discard(os.wait()[0])
-    return os.waitstatus_to_exitcode(status)
+    code = 0
+    while api_pid or worker_pid:
+        pid, status = os.wait()
+        if pid == worker_pid:
+            worker_pid = None
+            if not stopping:
+                exit_code = os.waitstatus_to_exitcode(status)
+                print(f"Worker ended with exit code {exit_code}, restarting it in {restart_delay:g}s", file=sys.stderr, flush=True)
+                worker_pid = _fork(worker, restart_delay)
+        elif pid == api_pid:
+            api_pid = None
+            code = os.waitstatus_to_exitcode(status)
+            if not stopping:
+                stop()
+    return code
 
 
 if __name__ == "__main__":
