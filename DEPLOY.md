@@ -58,6 +58,10 @@ three Render services in one file.
 - Apply. `backend/start.sh` runs `alembic upgrade head` against Neon, then
   starts both `uvicorn` and the Celery worker in the same container.
 
+- If `DATABASE_URL` does not work, the API still starts. Open `/ready` on the backend: it
+  gives the reason, and turns to `ok` by itself within about a minute of the database
+  answering. `/health` only says that the process is up.
+
 ## 3. Fix the frontend → backend URL
 
 Render's Blueprint spec has no field for passing Docker build args, so
