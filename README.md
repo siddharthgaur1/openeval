@@ -183,7 +183,8 @@ Requires `OPENEVAL_API_KEY` (and your real provider key) set in `infra/.env`; se
 - **Webhooks**: `POST /api/webhooks` registers a URL for `eval.completed`,
   `eval.regression_detected`, or `eval.passed` (HMAC-signed via `X-OpenEval-Signature` if you
   set a `secret`). Fired automatically when an eval run finishes or a compare call detects a
-  regression.
+  regression. URLs that point at a private address are refused, because users choose them; set
+  `WEBHOOK_ALLOW_PRIVATE_URLS=true` when self-hosting if you need that.
 - **Live progress**: `GET /api/evals/{id}/status` is a Server-Sent Events stream of row-by-row
   eval progress (`completed_rows`/`failed_rows`/`total_rows`), shown as a progress bar in the
   eval run detail page.
