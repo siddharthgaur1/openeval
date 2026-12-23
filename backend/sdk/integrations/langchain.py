@@ -1,8 +1,8 @@
 """LangChain (and LangGraph, which runs on the same callback system) integration.
 
 Usage:
-    from sdk.client import OpenEvalClient
-    from sdk.integrations.langchain import OpenEvalCallbackHandler
+    from openeval_client import OpenEvalClient
+    from openeval_client.integrations.langchain import OpenEvalCallbackHandler
 
     client = OpenEvalClient(api_key="oe_...")
     handler = OpenEvalCallbackHandler(client, tags={"env": "prod"})
@@ -18,13 +18,13 @@ import time
 from typing import Any
 from uuid import UUID
 
-from sdk.client import OpenEvalClient
+from ..client import OpenEvalClient
 
 try:
     from langchain_core.callbacks.base import BaseCallbackHandler
     from langchain_core.outputs import LLMResult
 except ImportError as exc:  # pragma: no cover - only hit if langchain isn't installed
-    raise ImportError("sdk.integrations.langchain requires `pip install langchain-core`") from exc
+    raise ImportError("openeval_client.integrations.langchain requires `pip install langchain-core`") from exc
 
 
 class OpenEvalCallbackHandler(BaseCallbackHandler):

@@ -3,8 +3,8 @@
 
 Usage:
     import openai
-    from sdk.client import OpenEvalClient
-    from sdk.integrations.openai import patch_openai_client
+    from openeval_client import OpenEvalClient
+    from openeval_client.integrations.openai import patch_openai_client
 
     client = openai.OpenAI()
     patch_openai_client(client, OpenEvalClient(api_key="oe_..."))

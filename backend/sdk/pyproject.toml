@@ -1,5 +1,5 @@
 [project]
-name = "openeval-sdk"
+name = "openeval-client"
 version = "0.1.0"
 description = "Python SDK for OpenEval - auto-log LLM calls (prompt, response, latency, tokens, cost)"
 requires-python = ">=3.10"
@@ -10,8 +10,9 @@ langchain = ["langchain-core>=0.3.0"]
 openai = ["openai>=1.0.0"]
 
 [tool.setuptools]
-py-modules = ["client"]
-packages = ["integrations"]
+# This folder is `sdk` inside the backend and `openeval_client` once installed.
+packages = ["openeval_client", "openeval_client.integrations"]
+package-dir = {"openeval_client" = ".", "openeval_client.integrations" = "integrations"}
 
 [build-system]
 requires = ["setuptools>=68"]

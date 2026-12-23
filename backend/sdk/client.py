@@ -1,7 +1,7 @@
 """OpenEval Python SDK.
 
 Usage:
-    from openeval import OpenEvalClient
+    from openeval_client import OpenEvalClient
 
     client = OpenEvalClient(api_key="oe_...", base_url="http://localhost:8000")
     response = client.completion(model="gpt-4o-mini", messages=[...], tags={"env": "prod"})
