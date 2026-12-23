@@ -3,7 +3,7 @@
 [![CI](https://github.com/siddharthgaur1/openeval/actions/workflows/ci.yml/badge.svg)](https://github.com/siddharthgaur1/openeval/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
 ![FastAPI](https://img.shields.io/badge/FastAPI-async-009688)
-![Next.js](https://img.shields.io/badge/Next.js-14-black)
+![Next.js](https://img.shields.io/badge/Next.js-15-black)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1)
 ![Celery](https://img.shields.io/badge/Celery-5-37814A)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
@@ -96,8 +96,12 @@ curl -X POST localhost:8000/api/auth/api-keys -H "Authorization: Bearer <access_
 
 ## SDK usage
 
+```bash
+pip install "openeval-client @ git+https://github.com/siddharthgaur1/openeval#subdirectory=backend/sdk"
+```
+
 ```python
-from sdk.client import OpenEvalClient
+from openeval_client import OpenEvalClient
 
 client = OpenEvalClient(api_key="oe_...", base_url="http://localhost:8000")
 
@@ -140,8 +144,8 @@ curl -X POST localhost:8000/api/evals/compare -H "Authorization: Bearer oe_..." 
 ```python
 # LangChain and LangGraph (LangGraph runs on LangChain's callback system, so this
 # covers both - pass the handler as a callback anywhere a chain/graph accepts one)
-from sdk.client import OpenEvalClient
-from sdk.integrations.langchain import OpenEvalCallbackHandler
+from openeval_client import OpenEvalClient
+from openeval_client.integrations.langchain import OpenEvalCallbackHandler
 
 handler = OpenEvalCallbackHandler(OpenEvalClient(api_key="oe_..."), tags={"env": "prod"})
 llm.invoke("hello", config={"callbacks": [handler]})
@@ -149,11 +153,12 @@ llm.invoke("hello", config={"callbacks": [handler]})
 
 ```python
 # Already have an openai.OpenAI() client and don't want to change call sites:
-from sdk.integrations.openai import patch_openai_client
+from openeval_client.integrations.openai import patch_openai_client
 patch_openai_client(my_openai_client, OpenEvalClient(api_key="oe_..."))
 ```
 
-`pip install openeval-sdk[langchain]` or `[openai]` for the optional extras.
+For these, install `openeval-client[langchain]` or `openeval-client[openai]` in the command
+[above](#sdk-usage). The package is not on PyPI; `openeval-sdk` there is an unrelated project.
 
 ## Zero-code tracing (LiteLLM proxy)
 
