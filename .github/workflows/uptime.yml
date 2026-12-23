@@ -1,0 +1,66 @@
+# Opens an issue when the live demo is down and closes it when the demo is back.
+name: uptime
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+concurrency:
+  group: uptime
+
+jobs:
+  check:
+    # A fork has no demo of its own to watch.
+    if: github.repository == 'siddharthgaur1/openeval'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check the frontend and the backend
+        id: check
+        shell: bash
+        env:
+          # An idle free-tier service has taken up to 4 minutes to answer, so
+          # "down" means no 200 within 8.
+          WAIT_SECONDS: "480"
+        run: |
+          down=""
+          for url in https://openeval-frontend.onrender.com https://openeval-backend.onrender.com/health; do
+            start=$SECONDS
+            while :; do
+              # curl prints 000 itself when it gets no response at all.
+              code=$(curl -sSL -o /dev/null -m 100 -w '%{http_code}' "$url") || true
+              if [ "$code" = "200" ]; then
+                echo "$url answered after $((SECONDS - start))s"
+                break
+              fi
+              if [ $((SECONDS - start)) -ge "$WAIT_SECONDS" ]; then
+                echo "::warning::$url is down (last status $code)"
+                down="$down$url (last status $code); "
+                break
+              fi
+              sleep 10
+            done
+          done
+          echo "down=${down%; }" >> "$GITHUB_OUTPUT"
+
+      - name: Open or close the issue
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          DOWN: ${{ steps.check.outputs.down }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          gh label create demo-down --color B60205 --description "The live demo is not answering" --force
+          existing=$(gh issue list --label demo-down --state open --json number --jq '.[0].number // empty')
+          if [ -n "$DOWN" ] && [ -z "$existing" ]; then
+            gh issue create --title "The live demo is down" --label demo-down \
+              --body "No 200 response within 8 minutes: $DOWN. Checked in $RUN_URL. This issue closes itself when both services answer."
+          elif [ -z "$DOWN" ] && [ -n "$existing" ]; then
+            gh issue close "$existing" --comment "Both services answer again. Checked in $RUN_URL."
+          fi

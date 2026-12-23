@@ -24,6 +24,8 @@ one `docker compose up`, no vendor lock-in. Also runs on
 
 Hosted on Render's free tier, so an idle backend has to cold-start: on 2026-09-13 the first `/health` request took between 1.5 and 4 minutes to answer. Later requests are fast.
 
+[`uptime.yml`](.github/workflows/uptime.yml) checks both every six hours and opens an issue labelled `demo-down` if either stays silent for 8 minutes. GitHub pauses scheduled workflows after 60 days without repository activity, so re-enable it in the Actions tab if that happens.
+
 There's no shared demo login — sign up for your own account from the app; it's a real registration against a live Postgres instance, not a mock.
 
 ## Screenshots
