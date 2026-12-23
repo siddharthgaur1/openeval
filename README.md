@@ -10,7 +10,8 @@
 
 Self-hosted LangSmith/Helicone alternative: trace every LLM call, version prompts and
 datasets, run RAG/LLM-judge evals against any provider, and block regressions in CI —
-one `docker compose up`, no vendor lock-in.
+one `docker compose up`, no vendor lock-in. Also runs on
+[Kubernetes with autoscaling workers and a self-hosted model](#kubernetes-tracing-and-a-self-hosted-model).
 
 ![Walkthrough of the live OpenEval app](docs/screenshots/walkthrough.gif)
 
@@ -251,6 +252,10 @@ Requires `OPENEVAL_API_KEY` (and your real provider key) set in `infra/.env`; se
   monitoring UI at :5555).
 
 ## Kubernetes, tracing and a self-hosted model
+
+![Replay of autoscaling on Kubernetes: 40 evals queue up, workers go from one to three and back, one is killed mid-job and nothing is lost](docs/demo/demo.gif)
+
+<sub>Replay of a [recorded CI run](https://github.com/siddharthgaur1/openeval/actions/runs/51133994525) with its real timings, sped up 5x. [Video](docs/demo/demo.mp4) · Regenerate with `node docs/demo/render.js`.</sub>
 
 One command runs everything on a local [kind](https://kind.sigs.k8s.io) cluster, with no cloud account, API key or
 paid service:

@@ -1,0 +1,43 @@
+<!doctype html><meta charset="utf-8"><title>Autoscaling replay</title>
+<!-- Replays the scaling check of k8s-e2e run 51133994525. D holds every sample its log printed:
+     seconds, jobs waiting, worker pods, ready pods, evals finished. -->
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1280px;height:720px;background:#0d1117;color:#e6edf3;font:18px/1.4 Inter,system-ui,sans-serif;padding:48px 56px;font-variant-numeric:tabular-nums}
+h1{font-size:34px;font-weight:650;letter-spacing:-.02em}
+.sub{color:#8b949e;font-size:19px;margin-top:6px}
+.grid{display:grid;grid-template-columns:1fr 330px;gap:52px;margin-top:30px}
+svg{display:block;overflow:visible}text{fill:#8b949e;font:15px Inter,system-ui,sans-serif}
+.lab{color:#8b949e;font-size:16px}
+.big{font-size:60px;font-weight:650;letter-spacing:-.03em;line-height:1.1}
+.pods{display:flex;gap:12px;margin:12px 0 30px}
+.pod{width:102px;height:66px;border-radius:6px;border:1.5px dashed #30363d;color:#8b949e;font-size:15px;display:grid;place-items:center}
+.pod.start{border:1.5px solid #d29922;color:#d29922}.pod.ready{background:#238636;border:1.5px solid #238636;color:#fff}
+.note{min-height:56px;font-size:20px;font-weight:600;margin-top:22px}
+.foot{color:#8b949e;font-size:16px;position:absolute;right:56px;bottom:40px}
+</style>
+<h1>40 evals arrive at once</h1>
+<p class="sub">Kubernetes adds workers while jobs wait, and removes them when the queue is empty.</p>
+<div class="grid"><div><div class="lab">Jobs waiting</div><svg id="c" width="786" height="350"></svg><div class="note" id="note"></div></div>
+<div><div class="lab">Workers</div><div class="pods"><div class="pod"></div><div class="pod"></div><div class="pod"></div></div>
+<div class="lab">Evals finished</div><div class="big"><span id="fin"></span><span style="color:#484f58"> / 40</span></div>
+<div class="lab" style="margin-top:26px">Time</div><div class="big" id="clock"></div></div></div>
+<div class="foot" id="speed"></div>
+<script>
+const D=[[0,38,1,1,0],[4,37,1,1,1],[7,35,1,1,3],[10,36,3,0,4],[17,34,3,0,4],[20,30,3,3,4],[24,27,3,3,7],[27,24,3,3,10],[30,20,3,3,14],[34,16,3,3,18],[37,10,3,3,23],[40,7,3,3,27],[44,4,3,3,30],[47,0,3,3,34],[50,0,3,3,39],[53,0,3,3,40],[56,0,2,2,40],[72,0,1,1,40]];
+const N=[[0,'One worker, 38 jobs waiting'],[7.3,'The test kills the busy worker mid-job'],[10,'Three workers starting'],[20,'All three ready, queue draining'],[53,'All 40 finished, none lost'],[72,'Back to one worker']];
+const SPEED=5,HOLD=4,T0=.8,X=s=>34+s/72*740,Y=q=>330-q/40*310;
+speed.textContent=`Recorded run on Kubernetes in GitHub Actions, ${SPEED}x speed`;
+window.DURATION=T0+72/SPEED+HOLD;
+window.seek=t=>{
+ const s=Math.max(0,Math.min(72,(t-T0)*SPEED)),seen=D.filter(d=>d[0]<=s),d=seen.at(-1);
+ let p=`M${X(0)} ${Y(38)}`;seen.slice(1).forEach(v=>p+=` H${X(v[0])} V${Y(v[1])}`);p+=` H${X(s)}`;
+ c.innerHTML=[0,10,20,30,40].map(q=>`<line x1="34" x2="774" y1="${Y(q)}" y2="${Y(q)}" stroke="#21262d"/><text x="24" y="${Y(q)+5}" text-anchor="end">${q}</text>`).join('')
+  +`<path d="${p} V${Y(0)} H${X(0)} Z" fill="#58a6ff" opacity=".18"/><path d="${p}" fill="none" stroke="#58a6ff" stroke-width="3"/>`
+  +(s>=7.3?`<line x1="${X(7.3)}" x2="${X(7.3)}" y1="${Y(40)}" y2="${Y(0)}" stroke="#f85149" stroke-width="2" stroke-dasharray="5 5"/><text x="${X(7.3)+9}" y="${Y(40)+15}" style="fill:#f85149">worker killed</text>`:'');
+ document.querySelectorAll('.pod').forEach((e,i)=>{const st=i<d[3]?'ready':i<d[2]?'start':'';e.className='pod '+st;e.textContent=st==='start'?'starting':st});
+ fin.textContent=d[4];clock.textContent=Math.floor(s)+' s';note.textContent=N.filter(n=>n[0]<=s).at(-1)[1];
+};
+seek(0);
+if(!navigator.webdriver){const s=performance.now();(function f(){seek((performance.now()-s)/1000%DURATION);requestAnimationFrame(f)})()}
+</script>
