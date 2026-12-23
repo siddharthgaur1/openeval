@@ -17,9 +17,15 @@ at a local Ollama that won't exist in the cloud).
   end regardless: Render splits it on plain whitespace with no shell and no
   quote-awareness, so any multi-command string breaks (confirmed via three
   separate failed deploys). The actual fix is `backend/start.sh`, baked into
-  the image via the Dockerfile's `CMD` — `alembic upgrade head` then both
-  processes backed by `wait -n` — so Render never has to parse a shell
-  script through its own string-splitting.
+  the image via the Dockerfile's `CMD` — `alembic upgrade head`, then
+  `backend/serve.py` for both processes — so Render never has to parse a
+  shell script through its own string-splitting.
+- The plan kills a container that uses more than 512 MB. The API and the
+  worker each need over 300 MB on their own, so `serve.py` loads the
+  libraries once and forks, which lets the two share that memory (about
+  380 MB together). The `render-memory` CI job runs the image under the same
+  limit. The `semantic_similarity` metric also loads torch and a model, and
+  is not expected to fit.
 
 All four services have a genuinely permanent free tier with no credit card as
 of 2026. `render.yaml` in the repo root is a Render Blueprint — it defines all
