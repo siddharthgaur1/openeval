@@ -10,7 +10,7 @@ on:
       - frontend/**
       - bench/tasks.jsonl
   push:
-    branches: ["claude/**"]
+    branches: [master]
     paths: *paths
 
 permissions:

@@ -14,6 +14,9 @@ RUN if [ -n "$TORCH_INDEX_URL" ]; then pip install --no-cache-dir torch --index-
 
 COPY . .
 RUN chmod +x start.sh
+# The `celery` command, unlike uvicorn, does not put the working directory on the import
+# path for good, so the worker's own modules (models, core, ...) were found only by luck.
+ENV PYTHONPATH=/app
 
 EXPOSE 8000
 

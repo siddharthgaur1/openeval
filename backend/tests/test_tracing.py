@@ -3,7 +3,7 @@ from types import SimpleNamespace
 import pytest
 from celery import Celery
 from celery.contrib.testing.worker import start_worker
-from fastapi import FastAPI
+from fastapi import APIRouter, FastAPI
 from fastapi.testclient import TestClient
 from opentelemetry.sdk.trace.export import SimpleSpanProcessor
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
@@ -83,17 +83,20 @@ def test_one_trace_from_api_through_celery_to_llm(spans, traced_celery, monkeypa
 
     app = FastAPI()
     app.add_middleware(tracing.TracingMiddleware)
+    router = APIRouter(prefix="/evals")  # included under a prefix, as in main.py
 
-    @app.post("/evals/{eval_id}")
+    @router.post("/{eval_id}")
     def create(eval_id: str):
         job.delay().get(timeout=10)
 
+    app.include_router(router, prefix="/api")
+
     with start_worker(traced_celery, pool="solo", perform_ping_check=False):
-        response = TestClient(app).post("/evals/42", headers={"traceparent": f"00-{'a' * 32}-{'b' * 16}-01"})
+        response = TestClient(app).post("/api/evals/42", headers={"traceparent": f"00-{'a' * 32}-{'b' * 16}-01"})
     assert response.status_code == 200
 
     by_name = {s.name: s for s in spans.get_finished_spans()}
-    server, publish, run, llm = (by_name[n] for n in ("POST /evals/{eval_id}", "publish job", "run job", "chat openai/tiny"))
+    server, publish, run, llm = (by_name[n] for n in ("POST /api/evals/{eval_id}", "publish job", "run job", "chat openai/tiny"))
     assert {format(s.context.trace_id, "032x") for s in by_name.values()} == {"a" * 32}
     assert publish.parent.span_id == server.context.span_id
     assert run.parent.span_id == publish.context.span_id

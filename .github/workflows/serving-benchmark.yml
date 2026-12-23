@@ -13,7 +13,7 @@ on:
       - bench/tasks.jsonl
       - bench/fetch_model.sh
   push:
-    branches: ["claude/**"]
+    branches: [master]
     paths: *paths
 
 permissions:

@@ -114,7 +114,10 @@ class TracingMiddleware:
             finally:
                 # Known only after routing. The template ("/api/evals/{id}"), never the raw
                 # path or query string.
-                route = getattr(scope.get("route"), "path", None)
+                # For included routers FastAPI keeps the full template, prefix included, in its own
+                # context; scope["route"] has only the router's part ("/evals/{id}").
+                context = scope.get("fastapi", {}).get("effective_route_context")
+                route = getattr(context or scope.get("route"), "path", None)
                 if route:
                     current.update_name(f"{method} {route}")
                     current.set_attribute("http.route", route)
