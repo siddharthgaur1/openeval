@@ -1,0 +1,100 @@
+{"input": "What is 53 + 31? Reply with only the number.", "expected_output": "84", "tags": {"category": "arithmetic"}}
+{"input": "What is 95 - 62? Reply with only the number.", "expected_output": "33", "tags": {"category": "arithmetic"}}
+{"input": "What is 3 * 5? Reply with only the number.", "expected_output": "15", "tags": {"category": "arithmetic"}}
+{"input": "What is 80 + 24? Reply with only the number.", "expected_output": "104", "tags": {"category": "arithmetic"}}
+{"input": "What is 86 - 58? Reply with only the number.", "expected_output": "28", "tags": {"category": "arithmetic"}}
+{"input": "What is 3 * 19? Reply with only the number.", "expected_output": "57", "tags": {"category": "arithmetic"}}
+{"input": "What is 39 + 16? Reply with only the number.", "expected_output": "55", "tags": {"category": "arithmetic"}}
+{"input": "What is 67 - 23? Reply with only the number.", "expected_output": "44", "tags": {"category": "arithmetic"}}
+{"input": "What is 9 * 5? Reply with only the number.", "expected_output": "45", "tags": {"category": "arithmetic"}}
+{"input": "What is 42 + 23? Reply with only the number.", "expected_output": "65", "tags": {"category": "arithmetic"}}
+{"input": "What is 82 - 66? Reply with only the number.", "expected_output": "16", "tags": {"category": "arithmetic"}}
+{"input": "What is 3 * 6? Reply with only the number.", "expected_output": "18", "tags": {"category": "arithmetic"}}
+{"input": "What is 40 + 92? Reply with only the number.", "expected_output": "132", "tags": {"category": "arithmetic"}}
+{"input": "What is 92 - 86? Reply with only the number.", "expected_output": "6", "tags": {"category": "arithmetic"}}
+{"input": "What is 3 * 15? Reply with only the number.", "expected_output": "45", "tags": {"category": "arithmetic"}}
+{"input": "What is 18 + 40? Reply with only the number.", "expected_output": "58", "tags": {"category": "arithmetic"}}
+{"input": "What is 83 - 17? Reply with only the number.", "expected_output": "66", "tags": {"category": "arithmetic"}}
+{"input": "What is 5 * 12? Reply with only the number.", "expected_output": "60", "tags": {"category": "arithmetic"}}
+{"input": "What is 65 + 30? Reply with only the number.", "expected_output": "95", "tags": {"category": "arithmetic"}}
+{"input": "What is 81 - 27? Reply with only the number.", "expected_output": "54", "tags": {"category": "arithmetic"}}
+{"input": "What is 12 * 12? Reply with only the number.", "expected_output": "144", "tags": {"category": "arithmetic"}}
+{"input": "What is 83 + 35? Reply with only the number.", "expected_output": "118", "tags": {"category": "arithmetic"}}
+{"input": "What is 86 - 25? Reply with only the number.", "expected_output": "61", "tags": {"category": "arithmetic"}}
+{"input": "What is 12 * 9? Reply with only the number.", "expected_output": "108", "tags": {"category": "arithmetic"}}
+{"input": "What is the capital city of France? Reply with only the city name.", "expected_output": "Paris", "tags": {"category": "capitals"}}
+{"input": "What is the capital city of Japan? Reply with only the city name.", "expected_output": "Tokyo", "tags": {"category": "capitals"}}
+{"input": "What is the capital city of Canada? Reply with only the city name.", "expected_output": "Ottawa", "tags": {"category": "capitals"}}
+{"input": "What is the capital city of Australia? Reply with only the city name.", "expected_output": "Canberra", "tags": {"category": "capitals"}}
+{"input": "What is the capital city of Egypt? Reply with only the city name.", "expected_output": "Cairo", "tags": {"category": "capitals"}}
+{"input": "What is the capital city of Norway? Reply with only the city name.", "expected_output": "Oslo", "tags": {"category": "capitals"}}
+{"input": "What is the capital city of Peru? Reply with only the city name.", "expected_output": "Lima", "tags": {"category": "capitals"}}
+{"input": "What is the capital city of Kenya? Reply with only the city name.", "expected_output": "Nairobi", "tags": {"category": "capitals"}}
+{"input": "What is the capital city of Turkey? Reply with only the city name.", "expected_output": "Ankara", "tags": {"category": "capitals"}}
+{"input": "What is the capital city of Poland? Reply with only the city name.", "expected_output": "Warsaw", "tags": {"category": "capitals"}}
+{"input": "What is the capital city of Portugal? Reply with only the city name.", "expected_output": "Lisbon", "tags": {"category": "capitals"}}
+{"input": "What is the capital city of Vietnam? Reply with only the city name.", "expected_output": "Hanoi", "tags": {"category": "capitals"}}
+{"input": "What is the capital city of Cuba? Reply with only the city name.", "expected_output": "Havana", "tags": {"category": "capitals"}}
+{"input": "What is the capital city of Greece? Reply with only the city name.", "expected_output": "Athens", "tags": {"category": "capitals"}}
+{"input": "What is the capital city of Hungary? Reply with only the city name.", "expected_output": "Budapest", "tags": {"category": "capitals"}}
+{"input": "What is the capital city of Chile? Reply with only the city name.", "expected_output": "Santiago", "tags": {"category": "capitals"}}
+{"input": "What is the capital city of Finland? Reply with only the city name.", "expected_output": "Helsinki", "tags": {"category": "capitals"}}
+{"input": "What is the capital city of New Zealand? Reply with only the city name.", "expected_output": "Wellington", "tags": {"category": "capitals"}}
+{"input": "What is the capital city of Morocco? Reply with only the city name.", "expected_output": "Rabat", "tags": {"category": "capitals"}}
+{"input": "What is the capital city of Pakistan? Reply with only the city name.", "expected_output": "Islamabad", "tags": {"category": "capitals"}}
+{"input": "Classify the sentiment of this review as positive or negative. Reply with one lowercase word.\n\nReview: The battery died after two days and support never replied.", "expected_output": "negative", "tags": {"category": "sentiment"}}
+{"input": "Classify the sentiment of this review as positive or negative. Reply with one lowercase word.\n\nReview: Absolutely love this keyboard, best purchase of the year.", "expected_output": "positive", "tags": {"category": "sentiment"}}
+{"input": "Classify the sentiment of this review as positive or negative. Reply with one lowercase word.\n\nReview: The room was dirty and the staff were rude.", "expected_output": "negative", "tags": {"category": "sentiment"}}
+{"input": "Classify the sentiment of this review as positive or negative. Reply with one lowercase word.\n\nReview: Quick delivery and it works perfectly.", "expected_output": "positive", "tags": {"category": "sentiment"}}
+{"input": "Classify the sentiment of this review as positive or negative. Reply with one lowercase word.\n\nReview: I want a refund, it broke on first use.", "expected_output": "negative", "tags": {"category": "sentiment"}}
+{"input": "Classify the sentiment of this review as positive or negative. Reply with one lowercase word.\n\nReview: The soup was cold and tasteless.", "expected_output": "negative", "tags": {"category": "sentiment"}}
+{"input": "Classify the sentiment of this review as positive or negative. Reply with one lowercase word.\n\nReview: What a wonderful film, I laughed the whole time.", "expected_output": "positive", "tags": {"category": "sentiment"}}
+{"input": "Classify the sentiment of this review as positive or negative. Reply with one lowercase word.\n\nReview: Setup took five minutes and everything just worked.", "expected_output": "positive", "tags": {"category": "sentiment"}}
+{"input": "Classify the sentiment of this review as positive or negative. Reply with one lowercase word.\n\nReview: The app crashes every time I open it.", "expected_output": "negative", "tags": {"category": "sentiment"}}
+{"input": "Classify the sentiment of this review as positive or negative. Reply with one lowercase word.\n\nReview: Great value, I would happily buy it again.", "expected_output": "positive", "tags": {"category": "sentiment"}}
+{"input": "Classify the sentiment of this review as positive or negative. Reply with one lowercase word.\n\nReview: Terrible sound quality, very disappointed.", "expected_output": "negative", "tags": {"category": "sentiment"}}
+{"input": "Classify the sentiment of this review as positive or negative. Reply with one lowercase word.\n\nReview: The teacher was patient and explained everything clearly.", "expected_output": "positive", "tags": {"category": "sentiment"}}
+{"input": "Classify the sentiment of this review as positive or negative. Reply with one lowercase word.\n\nReview: It stopped charging within a week.", "expected_output": "negative", "tags": {"category": "sentiment"}}
+{"input": "Classify the sentiment of this review as positive or negative. Reply with one lowercase word.\n\nReview: The view from our balcony was stunning.", "expected_output": "positive", "tags": {"category": "sentiment"}}
+{"input": "Classify the sentiment of this review as positive or negative. Reply with one lowercase word.\n\nReview: I waited an hour and nobody came.", "expected_output": "negative", "tags": {"category": "sentiment"}}
+{"input": "Classify the sentiment of this review as positive or negative. Reply with one lowercase word.\n\nReview: My kids adore it and so do I.", "expected_output": "positive", "tags": {"category": "sentiment"}}
+{"input": "Classify the sentiment of this review as positive or negative. Reply with one lowercase word.\n\nReview: Not worth the money at all.", "expected_output": "negative", "tags": {"category": "sentiment"}}
+{"input": "Classify the sentiment of this review as positive or negative. Reply with one lowercase word.\n\nReview: The new update made it faster and easier to use.", "expected_output": "positive", "tags": {"category": "sentiment"}}
+{"input": "Text: The Apollo 11 mission landed on the Moon in 1969.\n\nExtract the year. Reply with only the value.", "expected_output": "1969", "tags": {"category": "extraction"}}
+{"input": "Text: The bridge opened to traffic in 1937 after four years of work.\n\nExtract the year. Reply with only the value.", "expected_output": "1937", "tags": {"category": "extraction"}}
+{"input": "Text: Contact ops@example.com for access to the cluster.\n\nExtract the email address. Reply with only the value.", "expected_output": "ops@example.com", "tags": {"category": "extraction"}}
+{"input": "Text: Please send invoices to billing@example.org before Friday.\n\nExtract the email address. Reply with only the value.", "expected_output": "billing@example.org", "tags": {"category": "extraction"}}
+{"input": "Text: Order 48213 was shipped this morning.\n\nExtract the order number. Reply with only the value.", "expected_output": "48213", "tags": {"category": "extraction"}}
+{"input": "Text: Ticket 7719 is still open.\n\nExtract the ticket number. Reply with only the value.", "expected_output": "7719", "tags": {"category": "extraction"}}
+{"input": "Text: The meeting moved from Tuesday to Thursday, so come on Thursday.\n\nExtract the day the meeting is now on. Reply with only the value.", "expected_output": "Thursday", "tags": {"category": "extraction"}}
+{"input": "Text: Maria handed the report to Ahmed.\n\nExtract the name of the person who received the report. Reply with only the value.", "expected_output": "Ahmed", "tags": {"category": "extraction"}}
+{"input": "Text: The server listens on port 8443.\n\nExtract the port number. Reply with only the value.", "expected_output": "8443", "tags": {"category": "extraction"}}
+{"input": "Text: Flight BA117 departs from gate 22.\n\nExtract the gate number. Reply with only the value.", "expected_output": "22", "tags": {"category": "extraction"}}
+{"input": "Text: The parcel weighs 14 kilograms and costs 30 euros to ship.\n\nExtract the weight in kilograms, as a number. Reply with only the value.", "expected_output": "14", "tags": {"category": "extraction"}}
+{"input": "Text: Version 2.4.1 fixes the login bug.\n\nExtract the version number. Reply with only the value.", "expected_output": "2.4.1", "tags": {"category": "extraction"}}
+{"input": "Text: The recipe needs three eggs and 250 grams of flour.\n\nExtract the grams of flour, as a number. Reply with only the value.", "expected_output": "250", "tags": {"category": "extraction"}}
+{"input": "Text: Lena was born in Oslo but lives in Madrid.\n\nExtract the city where Lena lives. Reply with only the value.", "expected_output": "Madrid", "tags": {"category": "extraction"}}
+{"input": "Text: The host is db-01.internal and the user is admin.\n\nExtract the user name. Reply with only the value.", "expected_output": "admin", "tags": {"category": "extraction"}}
+{"input": "Text: The invoice total is 912 dollars, due on 3 May.\n\nExtract the total in dollars, as a number. Reply with only the value.", "expected_output": "912", "tags": {"category": "extraction"}}
+{"input": "Text: Priya is the manager and Tom is the designer.\n\nExtract the name of the designer. Reply with only the value.", "expected_output": "Tom", "tags": {"category": "extraction"}}
+{"input": "Text: The error code was E1042.\n\nExtract the error code. Reply with only the value.", "expected_output": "E1042", "tags": {"category": "extraction"}}
+{"input": "Repeat exactly the second of these two words and nothing else: cat, dog", "expected_output": "dog", "tags": {"category": "instruction"}}
+{"input": "Repeat exactly the second of these two words and nothing else: river, mountain", "expected_output": "mountain", "tags": {"category": "instruction"}}
+{"input": "Repeat exactly the second of these two words and nothing else: seven, eight", "expected_output": "eight", "tags": {"category": "instruction"}}
+{"input": "Repeat exactly the second of these two words and nothing else: copper, silver", "expected_output": "silver", "tags": {"category": "instruction"}}
+{"input": "Repeat exactly the second of these two words and nothing else: window, door", "expected_output": "door", "tags": {"category": "instruction"}}
+{"input": "Repeat exactly the second of these two words and nothing else: maple, oak", "expected_output": "oak", "tags": {"category": "instruction"}}
+{"input": "Repeat exactly the second of these two words and nothing else: table, chair", "expected_output": "chair", "tags": {"category": "instruction"}}
+{"input": "Repeat exactly the second of these two words and nothing else: north, south", "expected_output": "south", "tags": {"category": "instruction"}}
+{"input": "Repeat exactly the second of these two words and nothing else: pencil, eraser", "expected_output": "eraser", "tags": {"category": "instruction"}}
+{"input": "Repeat exactly the second of these two words and nothing else: tiger, zebra", "expected_output": "zebra", "tags": {"category": "instruction"}}
+{"input": "Write the plural form of the word \"banana\". Reply with only one lowercase word.", "expected_output": "bananas", "tags": {"category": "instruction"}}
+{"input": "Write the plural form of the word \"queue\". Reply with only one lowercase word.", "expected_output": "queues", "tags": {"category": "instruction"}}
+{"input": "Write the plural form of the word \"child\". Reply with only one lowercase word.", "expected_output": "children", "tags": {"category": "instruction"}}
+{"input": "Write the plural form of the word \"mouse\". Reply with only one lowercase word.", "expected_output": "mice", "tags": {"category": "instruction"}}
+{"input": "Write the plural form of the word \"leaf\". Reply with only one lowercase word.", "expected_output": "leaves", "tags": {"category": "instruction"}}
+{"input": "Write the plural form of the word \"city\". Reply with only one lowercase word.", "expected_output": "cities", "tags": {"category": "instruction"}}
+{"input": "Write the plural form of the word \"box\". Reply with only one lowercase word.", "expected_output": "boxes", "tags": {"category": "instruction"}}
+{"input": "Write the plural form of the word \"foot\". Reply with only one lowercase word.", "expected_output": "feet", "tags": {"category": "instruction"}}
+{"input": "Write the plural form of the word \"server\". Reply with only one lowercase word.", "expected_output": "servers", "tags": {"category": "instruction"}}
+{"input": "Write the plural form of the word \"knife\". Reply with only one lowercase word.", "expected_output": "knives", "tags": {"category": "instruction"}}

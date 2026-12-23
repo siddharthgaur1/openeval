@@ -1,0 +1,102 @@
+# Self-hosted, OpenAI-compatible model server on CPU. The model is downloaded once into a
+# volume, checked against a pinned SHA-256, and reused when the pod restarts.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: llama-models
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: {requests: {storage: 2Gi}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: llama-server
+spec:
+  strategy: {type: Recreate} # two pods can't share the ReadWriteOnce volume across nodes
+  selector:
+    matchLabels: {app: llama-server}
+  template:
+    metadata:
+      labels: {app: llama-server}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      initContainers:
+        - name: fetch-model
+          image: curlimages/curl:8.11.1
+          env:
+            - {name: MODEL_URL, value: "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/9217f5db79a29953eb74d5343926648285ec7e67/qwen2.5-0.5b-instruct-q4_k_m.gguf"}
+            - {name: MODEL_SHA256, value: 74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db}
+          command:
+            - sh
+            - -ec
+            - |
+              if echo "$MODEL_SHA256  /models/model.gguf" | sha256sum -c 2>/dev/null; then exit 0; fi
+              curl -fL --retry 5 --retry-all-errors -sS -o /models/model.part "$MODEL_URL"
+              echo "$MODEL_SHA256  /models/model.part" | sha256sum -c
+              mv /models/model.part /models/model.gguf
+          resources:
+            requests: {cpu: 50m, memory: 32Mi}
+            limits: {memory: 256Mi}
+          securityContext: &locked-down
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts:
+            - {name: models, mountPath: /models}
+      containers:
+        - name: llama-server
+          image: ghcr.io/ggml-org/llama.cpp:server-b13597@sha256:717b514ae769fce39288dcc6eec8f19314d19e8339020881beae7fce03e6928e
+          args: # llama.cpp doesn't accept --flag=value
+            - --model
+            - /models/model.gguf
+            - --alias
+            - qwen2.5-0.5b-instruct
+            - --host
+            - 0.0.0.0
+            - --port
+            - "8080"
+            - --threads
+            - "2"
+            # 4 requests decoded together, each with 8192 / 4 = 2048 tokens of context.
+            - --parallel
+            - "4"
+            - --ctx-size
+            - "8192"
+          ports:
+            - {name: http, containerPort: 8080}
+          startupProbe: # /health answers 503 until the model is loaded
+            httpGet: {path: /health, port: http}
+            periodSeconds: 3
+            failureThreshold: 60
+          readinessProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 5
+            timeoutSeconds: 5
+          livenessProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 20
+            timeoutSeconds: 10
+          resources:
+            requests: {cpu: "1", memory: 768Mi}
+            limits: {memory: 2Gi}
+          securityContext: *locked-down
+          volumeMounts:
+            - {name: models, mountPath: /models, readOnly: true}
+      volumes:
+        - {name: models, persistentVolumeClaim: {claimName: llama-models}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: llama-server
+spec:
+  selector: {app: llama-server}
+  ports:
+    - {name: http, port: 8080, targetPort: http}

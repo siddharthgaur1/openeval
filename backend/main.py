@@ -7,6 +7,7 @@ from prometheus_fastapi_instrumentator import Instrumentator
 
 from api import api_router
 from core.config import settings
+from core.tracing import setup_api
 
 logger = logging.getLogger("openeval")
 
@@ -26,6 +27,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+setup_api(app)  # no-op unless OTEL_EXPORTER_OTLP_ENDPOINT is set
 
 app.include_router(api_router, prefix="/api")
 

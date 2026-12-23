@@ -12,10 +12,14 @@ passlib[bcrypt]==1.7.4
 bcrypt==4.0.1
 python-multipart==0.0.12
 celery==5.4.0
+# celery only asks for kombu>=5.3.4. Newer kombu releases refuse to start a Redis worker with
+# redis-py<6.1 (VersionMismatch), so without this pin a fresh image build has a dead worker.
+kombu==5.4.2
 redis==5.2.0
 litellm==1.100.0
 opentelemetry-api==1.28.0
 opentelemetry-sdk==1.28.0
+opentelemetry-exporter-otlp-proto-http==1.28.0
 scikit-learn==1.5.2
 scipy==1.14.1
 sentence-transformers==6.0.1

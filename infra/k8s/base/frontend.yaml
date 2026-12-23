@@ -1,0 +1,60 @@
+# NEXT_PUBLIC_API_URL is compiled into the JS bundle, so it is an image build argument
+# (see frontend/Dockerfile) and can't be configured here.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: openeval-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: openeval-frontend}
+  template:
+    metadata:
+      labels: {app: openeval-frontend}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000 # the image's "node" user
+        runAsGroup: 1000
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: frontend
+          image: openeval-frontend
+          env:
+            - {name: HOME, value: /tmp}
+          ports:
+            - {name: http, containerPort: 3000}
+          startupProbe:
+            httpGet: {path: /login, port: http}
+            periodSeconds: 3
+            failureThreshold: 40
+          readinessProbe:
+            httpGet: {path: /login, port: http}
+            periodSeconds: 10
+            timeoutSeconds: 3
+          livenessProbe:
+            tcpSocket: {port: http}
+            periodSeconds: 20
+          resources:
+            requests: {cpu: 50m, memory: 128Mi}
+            limits: {memory: 512Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+            - {name: next-cache, mountPath: /app/.next/cache}
+      volumes:
+        - {name: tmp, emptyDir: {}}
+        - {name: next-cache, emptyDir: {}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: openeval-frontend
+spec:
+  selector: {app: openeval-frontend}
+  ports:
+    - {name: http, port: 80, targetPort: http}

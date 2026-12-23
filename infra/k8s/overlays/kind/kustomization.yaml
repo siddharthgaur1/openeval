@@ -1,0 +1,60 @@
+# A complete, free, throwaway deployment for a local kind cluster: OpenEval plus a
+# self-hosted model (llama.cpp) and a trace store (Jaeger). Used by up.sh and by CI.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: openeval
+resources:
+  - ../../base
+  - llama-server.yaml
+  - jaeger.yaml
+
+images: # built locally and copied into the node with `kind load`, never pulled
+  - {name: openeval-backend, newName: openeval-backend, newTag: kind}
+  - {name: openeval-frontend, newName: openeval-frontend, newTag: kind}
+
+secretGenerator: # not secrets: these only ever protect a cluster on your own machine
+  - name: openeval-secrets
+    literals:
+      - DATABASE_URL=postgresql://openeval:kind-only@postgres:5432/openeval
+      - POSTGRES_PASSWORD=kind-only
+      - JWT_SECRET=kind-only-not-a-secret
+      # LiteLLM insists on a key for openai/ models; llama-server ignores it.
+      - OPENAI_API_KEY=unused
+
+patches:
+  - patch: |
+      apiVersion: v1
+      kind: ConfigMap
+      metadata: {name: openeval-config}
+      data:
+        # Every openai/<model> call goes to llama-server, so nothing here can reach a paid API.
+        OPENAI_API_BASE: http://llama-server:8080/v1
+        JUDGE_MODEL: openai/qwen2.5-0.5b-instruct
+        OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+  # Same policy as the base, only faster and smaller so you can watch it on a laptop.
+  - patch: |
+      apiVersion: keda.sh/v1alpha1
+      kind: ScaledObject
+      metadata: {name: openeval-worker}
+      spec:
+        maxReplicaCount: 3
+        pollingInterval: 5
+        advanced:
+          horizontalPodAutoscalerConfig:
+            behavior:
+              scaleDown: {stabilizationWindowSeconds: 30}
+  # Fixed node ports, which kind-config.yaml maps to localhost:8000 and localhost:3000.
+  - patch: |
+      apiVersion: v1
+      kind: Service
+      metadata: {name: openeval-backend}
+      spec:
+        type: NodePort
+        ports: [{name: http, port: 80, targetPort: http, nodePort: 30800}]
+  - patch: |
+      apiVersion: v1
+      kind: Service
+      metadata: {name: openeval-frontend}
+      spec:
+        type: NodePort
+        ports: [{name: http, port: 80, targetPort: http, nodePort: 30300}]

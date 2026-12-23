@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 from api.deps import get_current_user
 from api.rbac import check_project_role
 from core.database import get_db
+from core.tracing import llm_span, record_usage
 from models.prompt import PromptTemplate
 from models.user import User
 from schemas.prompt import PlaygroundRequest, PlaygroundResult, PromptTemplateCreate, PromptTemplateOut
@@ -103,7 +104,9 @@ def run_playground(version_id: UUID, payload: PlaygroundRequest, db: Session = D
 
     rendered = render_prompt_vars(template.template, payload.variables)
     start = time.perf_counter()
-    response = completion(model=payload.model, messages=[{"role": "user", "content": rendered}])
+    with llm_span(payload.model, "playground") as span:
+        response = completion(model=payload.model, messages=[{"role": "user", "content": rendered}])
+        record_usage(span, response)
     latency_ms = (time.perf_counter() - start) * 1000
     output = response.choices[0].message.content or ""
     try:

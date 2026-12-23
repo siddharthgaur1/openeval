@@ -1,0 +1,102 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: openeval-worker
+spec:
+  # No `replicas`: KEDA owns that number. Setting it here would reset the scale on each apply.
+  selector:
+    matchLabels: {app: openeval-worker}
+  template:
+    metadata:
+      labels: {app: openeval-worker}
+    spec:
+      automountServiceAccountToken: false
+      # On scale-down Celery stops taking jobs and finishes the current one. This is how
+      # long it may take before Kubernetes kills it.
+      terminationGracePeriodSeconds: 600
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      initContainers:
+        - name: wait-for-migrations
+          image: openeval-backend
+          command: [python, wait_for_migrations.py]
+          envFrom:
+            - configMapRef: {name: openeval-config}
+            - secretRef: {name: openeval-secrets}
+          resources:
+            requests: {cpu: 50m, memory: 128Mi}
+            limits: {memory: 512Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+      containers:
+        - name: worker
+          image: openeval-backend
+          command:
+            - celery
+            - --app=workers.celery_app
+            - worker
+            - --loglevel=info
+            # Webhook deliveries are published to Celery's default queue, "celery".
+            - --queues=evals,celery
+            # One job per pod, so that a replica is a unit of capacity KEDA can reason about.
+            - --concurrency=1
+            # Celery's default of 4 lets the first worker take jobs off the Redis list that it
+            # won't start for minutes: KEDA sees a short queue and new pods find nothing to do.
+            - --prefetch-multiplier=1
+          envFrom:
+            - configMapRef: {name: openeval-config}
+            - secretRef: {name: openeval-secrets}
+          env:
+            - {name: WORKER_HEARTBEAT_FILE, value: /tmp/worker-heartbeat}
+            - name: POD_NAME
+              valueFrom: {fieldRef: {fieldPath: metadata.name}}
+            - {name: OTEL_RESOURCE_ATTRIBUTES, value: k8s.pod.name=$(POD_NAME)}
+          startupProbe:
+            exec: {command: [test, -f, /tmp/worker-heartbeat]}
+            periodSeconds: 3
+            failureThreshold: 60
+          livenessProbe: # the file is touched every few seconds, also while a job runs
+            exec: {command: [sh, -c, 'test -n "$(find /tmp/worker-heartbeat -mmin -5)"']}
+            periodSeconds: 60
+            timeoutSeconds: 5
+          resources:
+            requests: {cpu: 100m, memory: 512Mi}
+            limits: {memory: 2Gi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - {name: tmp, emptyDir: {}}
+---
+# CPU says little about a worker that mostly waits for an LLM, so scale on queue length.
+# Needs KEDA in the cluster: https://keda.sh
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: openeval-worker
+spec:
+  scaleTargetRef: {name: openeval-worker}
+  minReplicaCount: 1
+  maxReplicaCount: 10
+  pollingInterval: 15
+  # KEDA's cooldownPeriod only applies when scaling to zero. Between 1 and N replicas the
+  # HPA that KEDA creates decides, so the scale-down delay is set here.
+  advanced:
+    horizontalPodAutoscalerConfig:
+      behavior:
+        scaleDown: {stabilizationWindowSeconds: 120}
+  triggers:
+    - type: redis
+      metadata:
+        # Fully qualified, because the KEDA operator resolves it from its own namespace.
+        address: redis.openeval.svc.cluster.local:6379
+        listName: evals
+        listLength: "5" # aim for about 5 waiting jobs per worker
