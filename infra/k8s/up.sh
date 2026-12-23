@@ -14,7 +14,7 @@ if ! kind get clusters 2>/dev/null | grep -qx "$cluster"; then
 fi
 
 if [ -z "${SKIP_BUILD:-}" ]; then
-  docker build -t openeval-backend:kind --build-arg TORCH_INDEX_URL=https://download.pytorch.org/whl/cpu backend
+  docker build -t openeval-backend:kind backend
   docker build -t openeval-frontend:kind --build-arg NEXT_PUBLIC_API_URL=http://localhost:8000 frontend
 fi
 kind load docker-image --name "$cluster" openeval-backend:kind openeval-frontend:kind

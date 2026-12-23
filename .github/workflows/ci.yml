@@ -19,6 +19,29 @@ jobs:
       - run: pip install -r requirements.txt
       - run: pytest --cov-fail-under=60
 
+  # Render's free plan kills a container above 512MB, so run the image under that limit.
+  render-memory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t backend backend
+      - name: Start the API and worker in 512MB
+        run: |
+          docker network create net
+          docker run -d --network net --name redis redis:7-alpine
+          docker run -d --network net --name postgres -e POSTGRES_PASSWORD=test postgres:16-alpine
+          timeout 60 bash -c 'until docker exec postgres pg_isready -h localhost -U postgres; do sleep 1; done'
+          docker run -d --network net --name backend --memory 512m --memory-swap 512m -p 10000:10000 -e PORT=10000 \
+            -e DATABASE_URL=postgresql://postgres:test@postgres:5432/postgres -e REDIS_URL=redis://redis:6379/0 \
+            -e JWT_SECRET=only-used-in-this-ci-job-0123456789 backend
+          timeout 120 bash -c 'until curl -fs localhost:10000/health && docker logs backend 2>&1 | grep -q "celery@.* ready"; do sleep 2; done'
+          sleep 10
+          docker stats --no-stream backend
+          test "$(docker inspect -f '{{.State.Running}} {{.State.OOMKilled}}' backend)" = "true false"
+          curl -fs localhost:10000/health
+      - if: always()
+        run: docker logs --tail 50 backend
+
   frontend-build:
     runs-on: ubuntu-latest
     defaults:
