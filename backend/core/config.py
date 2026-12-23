@@ -10,6 +10,8 @@ class Settings(BaseSettings):
     # Defaults to a local Ollama model so a fresh install never calls a paid API by accident.
     judge_model: str = "ollama/llama3"
     rate_limit_per_minute: int = 120
+    # Webhook URLs come from users, so by default they can't reach this server's own network.
+    webhook_allow_private_urls: bool = False
 
     class Config:
         env_file = ".env"

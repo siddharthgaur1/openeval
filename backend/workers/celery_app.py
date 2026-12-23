@@ -8,7 +8,8 @@ from core.config import settings
 from core.tracing import setup_celery
 
 celery_app = Celery("openeval", broker=settings.redis_url, backend=settings.redis_url)
-celery_app.conf.task_routes = {"workers.tasks.*": {"queue": "evals"}}
+# Every task, webhooks included: workers are started with `-Q evals` and read nothing else.
+celery_app.conf.task_routes = {"workers.*": {"queue": "evals"}}
 celery_app.autodiscover_tasks(["workers"])
 setup_celery()  # no-op unless OTEL_EXPORTER_OTLP_ENDPOINT is set
 
