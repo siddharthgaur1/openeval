@@ -1,35 +1,35 @@
-fastapi==0.115.0
-uvicorn[standard]==0.32.0
+fastapi==0.168.4
+# FastAPI allows older Starlette releases that have known vulnerabilities.
+starlette==1.11.2
+uvicorn[standard]==0.58.0
 sqlalchemy==2.0.36
 alembic==1.14.0
 psycopg2-binary==2.9.10
 pydantic[email]==2.13.4
 pydantic-settings==2.15.0
-python-jose[cryptography]==3.3.0
+pyjwt==2.15.1
 passlib[bcrypt]==1.7.4
 # passlib 1.7.4's version-sniffing self-test crashes on bcrypt>=4.1 (its __about__
 # module moved); pin to the last version passlib's bundled handler still detects correctly.
 bcrypt==4.0.1
-python-multipart==0.0.12
+python-multipart==0.0.37
 celery==5.4.0
 # celery only asks for kombu>=5.3.4. Newer kombu releases refuse to start a Redis worker with
 # redis-py<6.1 (VersionMismatch), so without this pin a fresh image build has a dead worker.
 kombu==5.4.2
 redis==5.2.0
-litellm==1.100.0
-opentelemetry-api==1.28.0
-opentelemetry-sdk==1.28.0
-opentelemetry-exporter-otlp-proto-http==1.28.0
+litellm==1.115.0
+opentelemetry-api==1.46.2
+opentelemetry-sdk==1.46.2
+opentelemetry-exporter-otlp-proto-http==1.46.2
 scikit-learn==1.5.2
 scipy==1.14.1
 sentence-transformers==6.0.1
 deepeval==4.2.0
-# deepeval pulls instructor, which needs openai>=2.0; litellm 1.100 declares
-# openai<3.0.0,>=2.20.0. The <3.0 cap is therefore load-bearing, not stale: openai 3.x
-# is out (its only breaking change is httpx -> httpx2), but litellm has not allowed it
-# yet, so raising this cap makes the file unresolvable. Revisit when litellm does.
+# deepeval pulls instructor, which needs openai>=2.0; litellm allows
+# openai>=2.20,<4. Kept below 3.0 because openai 3.x (httpx -> httpx2) is untested here.
 openai>=2.20,<3.0
-pytest==8.3.3
-pytest-cov==5.0.0
+pytest==9.2.0
+pytest-cov==7.1.0
 httpx==0.28.1
-prometheus-fastapi-instrumentator==6.1.0
+prometheus-fastapi-instrumentator==8.1.1
