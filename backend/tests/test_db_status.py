@@ -29,11 +29,19 @@ def test_a_malformed_url_is_reported(monkeypatch):
     assert db_status.database_problem() == "cannot connect"
 
 
-def test_ready_follows_the_database_while_health_does_not(monkeypatch):
+@pytest.mark.parametrize("database, redis", [("connection refused", None), (None, "host name not found")])
+def test_ready_needs_both_services_while_health_needs_neither(monkeypatch, database, redis):
     client = TestClient(main.app)
-    monkeypatch.setattr(main, "database_problem", lambda: "connection refused")
+    monkeypatch.setattr(main, "database_problem", lambda: database)
+    monkeypatch.setattr(main, "redis_problem", lambda: redis)
     response = client.get("/ready")
-    assert (response.status_code, response.json()) == (503, {"status": "unavailable", "database": "connection refused"})
+    assert response.status_code == 503
+    assert response.json() == {"status": "unavailable", "database": database or "ok", "redis": redis or "ok"}
     assert client.get("/health").status_code == 200
+
+
+def test_ready_when_both_answer(monkeypatch):
     monkeypatch.setattr(main, "database_problem", lambda: None)
-    assert client.get("/ready").json() == {"status": "ok", "database": "ok"}
+    monkeypatch.setattr(main, "redis_problem", lambda: None)
+    response = TestClient(main.app).get("/ready")
+    assert (response.status_code, response.json()) == (200, {"status": "ok", "database": "ok", "redis": "ok"})

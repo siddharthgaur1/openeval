@@ -10,7 +10,7 @@ from api.deps import get_current_user
 from api.rbac import check_project_role, check_quota, has_project_role
 from core.config import settings
 from core.database import get_db
-from core.redis import progress_channel, redis_client
+from core.redis import progress_channel, redis_client, redis_problem
 from models.dataset import Dataset
 from models.eval import EvalRun
 from models.user import User
@@ -31,6 +31,9 @@ def create_eval_run(payload: EvalRunCreate, db: Session = Depends(get_db), curre
     # control unambiguous even if the caller belongs to several projects.
     project = check_project_role(db, current_user.id, dataset.project_id, "member")
     check_quota(db, project, "eval_run")
+    # Checked before saving: a run that never reaches the queue would stay "pending" for good.
+    if redis_problem():
+        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "Evals can't run right now: the job queue is not reachable")
 
     eval_run = EvalRun(
         user_id=current_user.id,
