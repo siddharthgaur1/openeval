@@ -85,9 +85,12 @@ frontend.
 - Upstash free Redis: 500k commands/month, 256 MB. Plenty for demo traffic
   and Celery's broker/result backend.
 - `judge_model` defaults to `ollama/llama3` locally; this deploy overrides it
-  to `groq/llama-3.1-8b-instant` via `JUDGE_MODEL` in `render.yaml` so evals
+  to `groq/openai/gpt-oss-20b` via `JUDGE_MODEL` in `render.yaml` so evals
   actually run without a local Ollama daemon. No code change needed — the
-  eval engine already goes through litellm's `provider/model` string.
+  eval engine already goes through litellm's `provider/model` string. The web
+  forms suggest the same model. Groq retires models (`llama-3.1-8b-instant` went in August
+  2026), so if every eval fails with "model not found", check
+  [Groq's list](https://console.groq.com/docs/deprecations) and update `JUDGE_MODEL`.
 
 ## Other bugs found and fixed during the live deploy
 

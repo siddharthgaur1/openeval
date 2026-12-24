@@ -245,6 +245,7 @@ export const api = {
 
   evalRuns: async () => apiFetch<EvalRun[]>(`/evals?project_id=${await activeProjectId()}`),
   evalRun: (id: string) => apiFetch<EvalRunDetail>(`/evals/${id}`),
+  defaultModel: async () => (await apiFetch<{ model: string }>("/evals/default-model")).model,
   createEvalRun: (payload: { name: string; dataset_id: string; prompt_template_id?: string; target_model: string; judge_model?: string; metrics?: string[] }) =>
     apiFetch<EvalRun>("/evals", { method: "POST", body: JSON.stringify(payload) }),
   compareRuns: (runIds: string[]) =>

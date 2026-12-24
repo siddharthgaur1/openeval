@@ -54,6 +54,12 @@ def create_eval_run(payload: EvalRunCreate, db: Session = Depends(get_db), curre
     return eval_run
 
 
+@router.get("/default-model")
+def default_model():
+    """The model this server is set up for. The web forms suggest it, since any other may lack an API key."""
+    return {"model": settings.judge_model}
+
+
 @router.get("", response_model=list[EvalRunOut])
 def list_eval_runs(project_id: UUID, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
     check_project_role(db, current_user.id, project_id, "viewer")
