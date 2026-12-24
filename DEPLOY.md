@@ -65,6 +65,16 @@ three Render services in one file.
   rate limit, but evals can't run. "host name not found" usually means that Upstash no longer has
   the database: create a new one and update `REDIS_URL`.
 
+### Deploy on every merge
+
+CI deploys each commit on `master` that passes, once it has the two deploy hooks:
+
+1. In Render, open the service → Settings → Deploy Hook and copy the URL. Anyone who has it can
+   start a deploy, so treat it like a password.
+2. In GitHub, open Settings → Secrets and variables → Actions → New repository secret, and save
+   it as `RENDER_BACKEND_DEPLOY_HOOK` or `RENDER_FRONTEND_DEPLOY_HOOK`.
+3. Turn Render's own Auto-Deploy off, so that nothing is deployed twice.
+
 ## 3. Fix the frontend → backend URL
 
 Render's Blueprint spec has no field for passing Docker build args, so

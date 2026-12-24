@@ -82,3 +82,24 @@ jobs:
           node-version: "20"
       - run: npm install
       - run: npm run build
+
+  # Render's own auto-deploy does not react to merges here, so ask for a deploy.
+  deploy:
+    if: github.event_name == 'push' && github.repository == 'siddharthgaur1/openeval'
+    needs: [backend-tests, render-memory, frontend-build]
+    runs-on: ubuntu-latest
+    env:
+      BACKEND_HOOK: ${{ secrets.RENDER_BACKEND_DEPLOY_HOOK }}
+      FRONTEND_HOOK: ${{ secrets.RENDER_FRONTEND_DEPLOY_HOOK }}
+    steps:
+      - name: Deploy this commit to Render
+        run: |
+          for name in BACKEND FRONTEND; do
+            hook="${name}_HOOK"
+            if [ -z "${!hook}" ]; then
+              echo "::notice::RENDER_${name}_DEPLOY_HOOK is not set, so nothing was deployed (see DEPLOY.md)"
+            else
+              curl -fsS --retry 3 -o /dev/null -X POST "${!hook}&ref=$GITHUB_SHA"
+              echo "$name: deploy of $GITHUB_SHA requested"
+            fi
+          done
