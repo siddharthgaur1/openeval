@@ -17,6 +17,21 @@ from workers.webhook_tasks import deliver_webhook
 
 ROW_MAX_RETRIES = 1
 
+# Keyed by exception name. The messages themselves can hold keys or host names.
+FAILURE_REASONS = {
+    "NotFoundError": "model not found, it may have been retired",
+    "AuthenticationError": "the provider refused the API key, or none is set",
+    "RateLimitError": "the provider's rate limit or quota is used up",
+    "APIConnectionError": "the provider is not reachable",
+    "Timeout": "the provider did not answer in time",
+    "BadRequestError": "the provider rejected the request",
+}
+
+
+def failure_reason(exc: Exception) -> str:
+    name = type(exc).__name__
+    return FAILURE_REASONS.get(name, name)
+
 
 def _run_single_row(*, eval_run: EvalRun, template, row):
     prompt = render_prompt(template, row.input)
@@ -61,6 +76,7 @@ def run_eval_job(self, eval_run_id: str):
         eval_run.total_rows = len(dataset.rows)
         eval_run.completed_rows = 0
         eval_run.failed_rows = 0
+        first_failure = None
         db.commit()
         publish_progress(str(eval_run.id), {"status": "running", "total_rows": eval_run.total_rows, "completed_rows": 0, "failed_rows": 0})
 
@@ -77,6 +93,7 @@ def run_eval_job(self, eval_run_id: str):
                     if attempt > ROW_MAX_RETRIES:
                         db.add(EvalResult(eval_run_id=eval_run.id, dataset_row_id=row.id, error=str(exc)))
                         eval_run.failed_rows += 1
+                        first_failure = first_failure or failure_reason(exc)
                         break
             db.commit()
             publish_progress(
@@ -91,6 +108,8 @@ def run_eval_job(self, eval_run_id: str):
 
         eval_run.summary = summarize_run(db, eval_run)
         eval_run.status = "completed" if eval_run.failed_rows < eval_run.total_rows else "failed"
+        if first_failure:
+            eval_run.error = f"{eval_run.failed_rows} of {eval_run.total_rows} rows failed. First failure: {first_failure}"
         eval_run.finished_at = datetime.utcnow()
         eval_jobs_total.labels(status=eval_run.status).inc()
         db.commit()

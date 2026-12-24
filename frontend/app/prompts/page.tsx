@@ -114,7 +114,9 @@ function PromptDetail({ name }: { name: string }) {
   const { data: versions, isLoading } = useQuery({ queryKey: ["prompt-versions", name], queryFn: () => api.promptVersions(name) });
   const [diffPair, setDiffPair] = useState<[number, number] | null>(null);
   const [playgroundVersionId, setPlaygroundVersionId] = useState<string | null>(null);
-  const [model, setModel] = useState("gpt-4o-mini");
+  const { data: defaultModel } = useQuery({ queryKey: ["default-model"], queryFn: api.defaultModel });
+  const [editedModel, setModel] = useState<string | null>(null);
+  const model = editedModel ?? defaultModel ?? "";
   const [varsJson, setVarsJson] = useState("{}");
   const [result, setResult] = useState<PlaygroundResult | null>(null);
   const [playgroundError, setPlaygroundError] = useState<string | null>(null);

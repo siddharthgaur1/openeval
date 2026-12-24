@@ -19,7 +19,7 @@ services:
       - key: JWT_SECRET
         generateValue: true
       - key: JUDGE_MODEL
-        value: groq/llama-3.1-8b-instant
+        value: groq/openai/gpt-oss-20b
       - key: GROQ_API_KEY
         sync: false
 

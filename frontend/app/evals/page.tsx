@@ -43,7 +43,9 @@ export default function EvalsPage() {
   const [name, setName] = useState("eval-run");
   const [datasetId, setDatasetId] = useState("");
   const [promptId, setPromptId] = useState("");
-  const [targetModel, setTargetModel] = useState("gpt-4o-mini");
+  const { data: defaultModel } = useQuery({ queryKey: ["default-model"], queryFn: api.defaultModel });
+  const [editedModel, setTargetModel] = useState<string | null>(null);
+  const targetModel = editedModel ?? defaultModel ?? "";
   const [metrics, setMetrics] = useState<string[]>(DEFAULT_METRICS);
   const [formError, setFormError] = useState<string | null>(null);
 
@@ -93,7 +95,7 @@ export default function EvalsPage() {
               </option>
             ))}
           </select>
-          <input placeholder="Target model" value={targetModel} onChange={(e) => setTargetModel(e.target.value)} className="rounded border border-slate-800 bg-slate-900 px-3 py-2" />
+          <input placeholder="Target model" required value={targetModel} onChange={(e) => setTargetModel(e.target.value)} className="rounded border border-slate-800 bg-slate-900 px-3 py-2" />
         </div>
         <div className="flex flex-wrap gap-3 text-sm">
           {AVAILABLE_METRICS.map((m) => (
