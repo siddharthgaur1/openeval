@@ -1,10 +1,11 @@
 import time
 from datetime import datetime
 
-from litellm import completion, completion_cost
+from litellm import RateLimitError, completion, completion_cost
 
 from core.database import SessionLocal
 from core.metrics import eval_jobs_total
+from core.rate_limits import wait_out_rate_limits
 from core.redis import publish_progress
 from core.tracing import llm_span, record_usage
 from models.dataset import Dataset
@@ -35,11 +36,16 @@ def failure_reason(exc: Exception) -> str:
 
 def _run_single_row(*, eval_run: EvalRun, template, row):
     prompt = render_prompt(template, row.input)
-    start = time.perf_counter()
-    with llm_span(eval_run.target_model, "target") as span:
-        response = completion(model=eval_run.target_model, messages=[{"role": "user", "content": prompt}])
-        record_usage(span, response)
-    latency_ms = (time.perf_counter() - start) * 1000
+
+    def call_target():
+        # Timed here so that waiting for a rate limit doesn't count as the model's latency.
+        start = time.perf_counter()
+        with llm_span(eval_run.target_model, "target") as span:
+            response = completion(model=eval_run.target_model, messages=[{"role": "user", "content": prompt}])
+            record_usage(span, response)
+        return response, (time.perf_counter() - start) * 1000
+
+    response, latency_ms = wait_out_rate_limits(call_target)
     output = response.choices[0].message.content or ""
     try:
         cost = completion_cost(completion_response=response)
@@ -90,7 +96,8 @@ def run_eval_job(self, eval_run_id: str):
                     break
                 except Exception as exc:
                     attempt += 1
-                    if attempt > ROW_MAX_RETRIES:
+                    # A rate limit was already waited for, and a second try would spend even more of it.
+                    if attempt > ROW_MAX_RETRIES or isinstance(exc, RateLimitError):
                         db.add(EvalResult(eval_run_id=eval_run.id, dataset_row_id=row.id, error=str(exc)))
                         eval_run.failed_rows += 1
                         first_failure = first_failure or failure_reason(exc)
