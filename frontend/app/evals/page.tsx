@@ -12,10 +12,14 @@ const STATUS_COLOR: Record<string, string> = {
   failed: "text-red-400",
 };
 
-const DEFAULT_METRICS = [
-  "exact_match",
-  "f1",
-  "answer_relevance",
+// Few on purpose: every judged metric calls the judge model again for each row, and all of
+// them together exceed a free provider's rate limit after a row or two.
+const DEFAULT_METRICS = ["exact_match", "f1", "answer_relevance"];
+
+// json_validity only makes sense when the prompt asks for JSON, regex_match treats
+// expected_output as the pattern, and semantic_similarity downloads an embedding model
+// on first use.
+const OPT_IN_METRICS = [
   "faithfulness",
   "hallucination",
   "context_precision",
@@ -25,12 +29,12 @@ const DEFAULT_METRICS = [
   "toxicity",
   "coherence",
   "conciseness",
+  "semantic_similarity",
+  "bleu",
+  "rouge_l",
+  "json_validity",
+  "regex_match",
 ];
-
-// Unchecked by default: json_validity only makes sense when the prompt asks for JSON,
-// regex_match treats expected_output as the pattern, and semantic_similarity downloads
-// an embedding model on first use.
-const OPT_IN_METRICS = ["semantic_similarity", "bleu", "rouge_l", "json_validity", "regex_match"];
 
 const AVAILABLE_METRICS = [...DEFAULT_METRICS, ...OPT_IN_METRICS];
 

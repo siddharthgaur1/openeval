@@ -1,6 +1,7 @@
 import litellm
 from deepeval.models.base_model import DeepEvalBaseLLM
 
+from core.rate_limits import wait_out_rate_limits
 from core.tracing import llm_span, record_usage
 
 
@@ -16,7 +17,9 @@ class LiteLLMDeepEvalModel(DeepEvalBaseLLM):
 
     def generate(self, prompt: str, schema=None) -> str:
         with llm_span(self.name, "judge") as span:
-            response = litellm.completion(model=self.name, messages=[{"role": "user", "content": prompt}], temperature=0)
+            response = wait_out_rate_limits(
+                lambda: litellm.completion(model=self.name, messages=[{"role": "user", "content": prompt}], temperature=0)
+            )
             record_usage(span, response)
         return response.choices[0].message.content or ""
 
