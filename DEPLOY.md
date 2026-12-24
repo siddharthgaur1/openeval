@@ -61,6 +61,9 @@ three Render services in one file.
 - If `DATABASE_URL` does not work, the API still starts. Open `/ready` on the backend: it
   gives the reason, and turns to `ok` by itself within about a minute of the database
   answering. `/health` only says that the process is up.
+- `/ready` reports Redis too. Without it people can still log in and see their results, with no
+  rate limit, but evals can't run. "host name not found" usually means that Upstash no longer has
+  the database: create a new one and update `REDIS_URL`.
 
 ## 3. Fix the frontend → backend URL
 

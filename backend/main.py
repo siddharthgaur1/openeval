@@ -8,6 +8,7 @@ from prometheus_fastapi_instrumentator import Instrumentator
 from api import api_router
 from core.config import settings
 from core.db_status import database_problem
+from core.redis import redis_problem
 from core.tracing import setup_api
 
 logger = logging.getLogger("openeval")
@@ -57,14 +58,14 @@ else:
 
 @app.get("/health")
 def health():
-    """The process is up. Says nothing about the database, see /ready."""
+    """The process is up. Says nothing about the database or Redis, see /ready."""
     return {"status": "ok"}
 
 
 @app.get("/ready")
 def ready(response: Response):
-    problem = database_problem()
-    if problem:
+    problems = {"database": database_problem(), "redis": redis_problem()}
+    failed = any(problems.values())
+    if failed:
         response.status_code = 503
-        return {"status": "unavailable", "database": problem}
-    return {"status": "ok", "database": "ok"}
+    return {"status": "unavailable" if failed else "ok", **{name: problem or "ok" for name, problem in problems.items()}}
