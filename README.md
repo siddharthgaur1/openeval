@@ -282,6 +282,9 @@ infra/k8s/up.sh   # needs docker, kind, kubectl
 - **Serving benchmark** (`bench/`): time to first token, throughput, latency under load and accuracy for three
   quantizations of one model. The smallest file was neither the fastest under load nor as accurate: [results](bench/RESULTS.md). The [vLLM GPU notebook](bench/vllm_t4_NOT_YET_RUN.ipynb) has
   not been run yet.
+- **Structured output and quantization** (`bench/extraction_bench.py`): on 60 synthetic extraction tasks, enforcing a JSON
+  schema made no measurable difference, because Qwen2.5 1.5B already returned the right shape when asked. 8-bit weights matched fp16
+  at over twice the speed. 4-bit got fewer names and amounts right and was slower than 8-bit on this CPU: [results](bench/EXTRACTION.md).
 
 `.github/workflows/k8s-e2e.yml` deploys all of it and asserts on the outcomes. How it works and why it is built this
 way: [docs/KUBERNETES.md](docs/KUBERNETES.md).

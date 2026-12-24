@@ -1,0 +1,427 @@
+{
+ "model": "qwen2.5:1.5b-instruct-fp16",
+ "mode": "schema",
+ "hardware": "Intel Xeon 2.1 GHz with AMX, 4 vCPUs, 16 GB RAM, no GPU",
+ "results": [
+  {
+   "id": "synthetic-test-00000",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Rohan V Bansal\",\n      \"penalty_inr\": 750000,\n      \"charging_section\": \"15HB\"\n    }\n  ]\n}",
+   "seconds": 10.058,
+   "output_tokens": 51,
+   "decode_seconds": 5.59
+  },
+  {
+   "id": "synthetic-test-00001",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Reliance\",\n      \"penalty_inr\": 100000,\n      \"charging_section\": \"15HB\"\n    },\n    {\n      \"name\": \"Vinod Dave\",\n      \"penalty_inr\": null,\n      \"charging_section\": null\n    }\n  ]\n}",
+   "seconds": 10.666,
+   "output_tokens": 77,
+   "decode_seconds": 7.95
+  },
+  {
+   "id": "synthetic-test-00002",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Pinnacle Capital Advisors LLP\",\n      \"penalty_inr\": 500000,\n      \"charging_section\": \"15HB\"\n    }\n  ]\n}",
+   "seconds": 8.708,
+   "output_tokens": 51,
+   "decode_seconds": 5.182
+  },
+  {
+   "id": "synthetic-test-00003",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Reliance\",\n      \"penalty_inr\": 100000,\n      \"charging_section\": \"15HB\"\n    },\n    {\n      \"name\": \"Lotusview Capital Advisors LLP\",\n      \"penalty_inr\": 1000000000,\n      \"charging_section\": \"15HA\"\n    }\n  ]\n}",
+   "seconds": 15.978,
+   "output_tokens": 93,
+   "decode_seconds": 11.265
+  },
+  {
+   "id": "synthetic-test-00004",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Reliance\",\n      \"penalty_inr\": 100000,\n      \"charging_section\": \"15HA\"\n    },\n    {\n      \"name\": \"Orchid Holdings Limited\",\n      \"penalty_inr\": 100000,\n      \"charging_section\": \"15EB\"\n    }\n  ]\n}",
+   "seconds": 14.412,
+   "output_tokens": 88,
+   "decode_seconds": 9.475
+  },
+  {
+   "id": "synthetic-test-00005",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Reliance\",\n      \"penalty_inr\": 200000,\n      \"charging_section\": \"15HB\"\n    },\n    {\n      \"name\": \"Lokesh Chawla\",\n      \"penalty_inr\": 800000,\n      \"charging_section\": \"15HB\"\n    }\n  ]\n}",
+   "seconds": 14.412,
+   "output_tokens": 89,
+   "decode_seconds": 10.813
+  },
+  {
+   "id": "synthetic-test-00006",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Lotusview Capital Advisors LLP\",\n      \"penalty_inr\": 3500000,\n      \"charging_section\": \"15HB of SEBI Act, 1992\"\n    },\n    {\n      \"name\": \"Lotusview Holdings Limited\",\n      \"penalty_inr\": 1500000,\n      \"charging_section\": \"15HB of SEBI Act, 1992\"\n    },\n    {\n      \"name\": \"Bindu Dave\",\n      \"penalty_inr\": 800000,\n      \"charging_section\": \"15HB of SEBI Act, 1992\"\n    }\n  ]\n}",
+   "seconds": 20.922,
+   "output_tokens": 162,
+   "decode_seconds": 16.809
+  },
+  {
+   "id": "synthetic-test-00007",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Riverton Capital Advisors LLP\",\n      \"penalty_inr\": 300000,\n      \"charging_section\": \"15HB\"\n    }\n  ]\n}",
+   "seconds": 10.536,
+   "output_tokens": 52,
+   "decode_seconds": 5.764
+  },
+  {
+   "id": "synthetic-test-00008",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Reliance\",\n      \"penalty_inr\": 150000,\n      \"charging_section\": \"15HB\"\n    },\n    {\n      \"name\": \"Meridian Broking Private Limited\",\n      \"penalty_inr\": 250000,\n      \"charging_section\": \"15G\"\n    }\n  ]\n}",
+   "seconds": 14.228,
+   "output_tokens": 89,
+   "decode_seconds": 9.559
+  },
+  {
+   "id": "synthetic-test-00009",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Lotusview Broking Private Limited\",\n      \"penalty_inr\": 300000,\n      \"charging_section\": \"15HB\"\n    }\n  ]\n}",
+   "seconds": 8.072,
+   "output_tokens": 53,
+   "decode_seconds": 5.236
+  },
+  {
+   "id": "synthetic-test-00010",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Northgate Holdings Limited\",\n      \"penalty_inr\": 400000,\n      \"charging_section\": \"15HB\"\n    },\n    {\n      \"name\": \"Northgate Holdings Limited\",\n      \"penalty_inr\": 200000,\n      \"charging_section\": \"15HA\"\n    }\n  ]\n}",
+   "seconds": 14.13,
+   "output_tokens": 89,
+   "decode_seconds": 10.755
+  },
+  {
+   "id": "synthetic-test-00011",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Dinesh Chawla\",\n      \"penalty_inr\": 500000,\n      \"charging_section\": \"15A(a)\"\n    }\n  ]\n}",
+   "seconds": 9.555,
+   "output_tokens": 53,
+   "decode_seconds": 5.533
+  },
+  {
+   "id": "synthetic-test-00012",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Quartz Holdings Limited\",\n      \"penalty_inr\": 500000,\n      \"charging_section\": \"15HA\"\n    },\n    {\n      \"name\": \"Girish Bansal\",\n      \"penalty_inr\": 600000,\n      \"charging_section\": \"15HA\"\n    },\n    {\n      \"name\": \"Rohan Thakkar\",\n      \"penalty_inr\": 600000,\n      \"charging_section\": \"15HA\"\n    }\n  ]\n}",
+   "seconds": 19.245,
+   "output_tokens": 130,
+   "decode_seconds": 14.024
+  },
+  {
+   "id": "synthetic-test-00013",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Reliance\",\n      \"penalty_inr\": null,\n      \"charging_section\": \"15HB\"\n    },\n    {\n      \"name\": \"Lokesh Kapoor\",\n      \"penalty_inr\": 250000,\n      \"charging_section\": \"15HB\"\n    }\n  ]\n}",
+   "seconds": 10.01,
+   "output_tokens": 81,
+   "decode_seconds": 8.117
+  },
+  {
+   "id": "synthetic-test-00014",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Urvi Menon\",\n      \"penalty_inr\": 100000,\n      \"charging_section\": \"15A(b)\"\n    }\n  ]\n}",
+   "seconds": 8.088,
+   "output_tokens": 51,
+   "decode_seconds": 4.964
+  },
+  {
+   "id": "synthetic-test-00015",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Prerna Jain\",\n      \"penalty_inr\": 2500000,\n      \"charging_section\": \"15HB\"\n    }\n  ]\n}",
+   "seconds": 7.669,
+   "output_tokens": 50,
+   "decode_seconds": 4.927
+  },
+  {
+   "id": "synthetic-test-00016",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Quartz Holdings Limited\",\n      \"penalty_inr\": 2500000,\n      \"charging_section\": \"15HB of SEBI Act, 1992\"\n    },\n    {\n      \"name\": \"Riverton Holdings Limited\",\n      \"penalty_inr\": 200000,\n      \"charging_section\": \"15HB of SEBI Act, 1992\"\n    },\n    {\n      \"name\": \"Lotusview Capital Advisors LLP\",\n      \"penalty_inr\": 400000,\n      \"charging_section\": \"15HB of SEBI Act, 1992\"\n    },\n    {\n      \"name\": \"Charu Saxena\",\n      \"penalty_inr\": 200000,\n      \"charging_section\": \"15HB of SEBI Act, 1992\"\n    }\n  ]\n}",
+   "seconds": 26.422,
+   "output_tokens": 211,
+   "decode_seconds": 21.732
+  },
+  {
+   "id": "synthetic-test-00017",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Abhay Bansal\",\n      \"penalty_inr\": 100000,\n      \"charging_section\": \"15HB of SEBI Act, 1992\"\n    },\n    {\n      \"name\": \"Quartz Capital Advisors LLP\",\n      \"penalty_inr\": null,\n      \"charging_section\": \"15HB of SEBI Act, 1992\"\n    }\n  ]\n}",
+   "seconds": 15.158,
+   "output_tokens": 104,
+   "decode_seconds": 11.007
+  },
+  {
+   "id": "synthetic-test-00018",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Prerna Bansal\",\n      \"penalty_inr\": 300000,\n      \"charging_section\": \"15HB\"\n    },\n    {\n      \"name\": \"Northgate Holdings Limited\",\n      \"penalty_inr\": 200000,\n      \"charging_section\": \"15HB\"\n    },\n    {\n      \"name\": \"Lokesh Dave\",\n      \"penalty_inr\": 300000,\n      \"charging_section\": \"15HB\"\n    }\n  ]\n}",
+   "seconds": 18.473,
+   "output_tokens": 128,
+   "decode_seconds": 13.142
+  },
+  {
+   "id": "synthetic-test-00019",
+   "answer": "{\"noticees\": [{\"name\": \"Mitali Parikh\", \"penalty_inr\": null, \"charging_section\": \"15HB\"}]}",
+   "seconds": 5.469,
+   "output_tokens": 33,
+   "decode_seconds": 3.244
+  },
+  {
+   "id": "synthetic-test-00020",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Reliance\",\n      \"penalty_inr\": 500000,\n      \"charging_section\": \"15HB\"\n    },\n    {\n      \"name\": \"Mitali Dave\",\n      \"penalty_inr\": 250000,\n      \"charging_section\": \"15G\"\n    }\n  ]\n}",
+   "seconds": 12.703,
+   "output_tokens": 87,
+   "decode_seconds": 9.333
+  },
+  {
+   "id": "synthetic-test-00021",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Reliance\",\n      \"penalty_inr\": 1500000,\n      \"charging_section\": \"15HB\"\n    },\n    {\n      \"name\": \"Kavya Kapoor\",\n      \"penalty_inr\": 1200000,\n      \"charging_section\": \"15EB\"\n    }\n  ]\n}",
+   "seconds": 14.429,
+   "output_tokens": 89,
+   "decode_seconds": 9.935
+  },
+  {
+   "id": "synthetic-test-00022",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"A person in default\",\n      \"penalty_inr\": 100000,\n      \"charging_section\": \"15HB\"\n    }\n  ]\n}",
+   "seconds": 7.649,
+   "output_tokens": 50,
+   "decode_seconds": 5.235
+  },
+  {
+   "id": "synthetic-test-00023",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Bindu Saxena\",\n      \"penalty_inr\": 250000,\n      \"charging_section\": \"15HB\"\n    }\n  ]\n}",
+   "seconds": 10.891,
+   "output_tokens": 50,
+   "decode_seconds": 6.058
+  },
+  {
+   "id": "synthetic-test-00024",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Girish Bansal\",\n      \"penalty_inr\": null,\n      \"charging_section\": \"15HB\"\n    }\n  ]\n}",
+   "seconds": 7.928,
+   "output_tokens": 45,
+   "decode_seconds": 5.801
+  },
+  {
+   "id": "synthetic-test-00025",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Meridian Capital Advisors LLP\",\n      \"penalty_inr\": 500000,\n      \"charging_section\": \"15A(a) of SEBI Act, 1992\"\n    },\n    {\n      \"name\": \"Tejas Rao\",\n      \"penalty_inr\": 1200000,\n      \"charging_section\": \"15A(a) of SEBI Act, 1992\"\n    },\n    {\n      \"name\": \"Vinod Ghosh\",\n      \"penalty_inr\": 100000,\n      \"charging_section\": \"15A(a) of SEBI Act, 1992\"\n    },\n    {\n      \"name\": \"Charu Kapoor\",\n      \"penalty_inr\": 500000,\n      \"charging_section\": \"15A(a) of SEBI Act, 1992\"\n    }\n  ]\n}",
+   "seconds": 29.659,
+   "output_tokens": 215,
+   "decode_seconds": 24.225
+  },
+  {
+   "id": "synthetic-test-00026",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Tejas Dave\",\n      \"penalty_inr\": null,\n      \"charging_section\": \"15HB\"\n    }\n  ]\n}",
+   "seconds": 6.27,
+   "output_tokens": 43,
+   "decode_seconds": 4.515
+  },
+  {
+   "id": "synthetic-test-00027",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Kestrel Broking Private Limited\",\n      \"penalty_inr\": 1500000,\n      \"charging_section\": \"15HB\"\n    }\n  ]\n}",
+   "seconds": 9.838,
+   "output_tokens": 54,
+   "decode_seconds": 5.76
+  },
+  {
+   "id": "synthetic-test-00028",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Lotusview Capital Advisors LLP\",\n      \"penalty_inr\": 600000,\n      \"charging_section\": \"15G\"\n    }\n  ]\n}",
+   "seconds": 8.541,
+   "output_tokens": 52,
+   "decode_seconds": 5.326
+  },
+  {
+   "id": "synthetic-test-00029",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Meridian Holdings Limited\",\n      \"penalty_inr\": 200000,\n      \"charging_section\": \"15EB\"\n    },\n    {\n      \"name\": \"Northgate Broking Private Limited\",\n      \"penalty_inr\": 250000,\n      \"charging_section\": \"15EB\"\n    },\n    {\n      \"name\": \"Quartz Broking Private Limited\",\n      \"penalty_inr\": 0,\n      \"charging_section\": null\n    }\n  ]\n}",
+   "seconds": 18.786,
+   "output_tokens": 124,
+   "decode_seconds": 12.991
+  },
+  {
+   "id": "synthetic-test-00030",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Ekta Chawla\",\n      \"penalty_inr\": 100000,\n      \"charging_section\": \"15A(a)\"\n    }\n  ]\n}",
+   "seconds": 9.294,
+   "output_tokens": 52,
+   "decode_seconds": 5.379
+  },
+  {
+   "id": "synthetic-test-00031",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Reliance\",\n      \"penalty_inr\": null,\n      \"charging_section\": \"15HB\"\n    },\n    {\n      \"name\": \"Quartz Broking Private Limited\",\n      \"penalty_inr\": null,\n      \"charging_section\": null\n    }\n  ]\n}",
+   "seconds": 9.992,
+   "output_tokens": 74,
+   "decode_seconds": 7.607
+  },
+  {
+   "id": "synthetic-test-00032",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Reliance\",\n      \"penalty_inr\": 3500000,\n      \"charging_section\": \"15HB\"\n    },\n    {\n      \"name\": \"Jatin Rao\",\n      \"penalty_inr\": 1200000,\n      \"charging_section\": \"15HB\"\n    }\n  ]\n}",
+   "seconds": 14.056,
+   "output_tokens": 88,
+   "decode_seconds": 9.411
+  },
+  {
+   "id": "synthetic-test-00033",
+   "answer": "{\"noticees\": [{\"name\": \"Quartz Holdings Limited\", \"penalty_inr\": null, \"charging_section\": \"15HB\"}]}",
+   "seconds": 4.599,
+   "output_tokens": 32,
+   "decode_seconds": 3.381
+  },
+  {
+   "id": "synthetic-test-00034",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Riverton Broking Private Limited\",\n      \"penalty_inr\": 200000,\n      \"charging_section\": \"15HB\"\n    },\n    {\n      \"name\": \"Kestrel Capital Advisors LLP\",\n      \"penalty_inr\": 200000,\n      \"charging_section\": \"15HB\"\n    }\n  ]\n}",
+   "seconds": 14.621,
+   "output_tokens": 94,
+   "decode_seconds": 9.725
+  },
+  {
+   "id": "synthetic-test-00035",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Northgate Holdings Limited\",\n      \"penalty_inr\": 500000,\n      \"charging_section\": \"15A(a)\"\n    }\n  ]\n}",
+   "seconds": 9.727,
+   "output_tokens": 51,
+   "decode_seconds": 5.352
+  },
+  {
+   "id": "synthetic-test-00036",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Kestrel Broking Private Limited\",\n      \"penalty_inr\": 1000000,\n      \"charging_section\": \"15HB\"\n    },\n    {\n      \"name\": \"Kestrel Broking Private Limited\",\n      \"penalty_inr\": 600000,\n      \"charging_section\": \"15G\"\n    }\n  ]\n}",
+   "seconds": 14.23,
+   "output_tokens": 96,
+   "decode_seconds": 9.841
+  },
+  {
+   "id": "synthetic-test-00037",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Orchid Broking Private Limited\",\n      \"penalty_inr\": 1200000,\n      \"charging_section\": \"15HB\"\n    },\n    {\n      \"name\": \"Girish A Rao\",\n      \"penalty_inr\": 2500000,\n      \"charging_section\": \"15HB\"\n    }\n  ]\n}",
+   "seconds": 15.203,
+   "output_tokens": 95,
+   "decode_seconds": 10.274
+  },
+  {
+   "id": "synthetic-test-00038",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Riverton Holdings Limited\",\n      \"penalty_inr\": 200000,\n      \"charging_section\": \"15G\"\n    },\n    {\n      \"name\": \"The authorised representative\",\n      \"penalty_inr\": null,\n      \"charging_section\": null\n    }\n  ]\n}",
+   "seconds": 11.944,
+   "output_tokens": 80,
+   "decode_seconds": 8.319
+  },
+  {
+   "id": "synthetic-test-00039",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Pinnacle Broking Private Limited\",\n      \"penalty_inr\": 1200000,\n      \"charging_section\": \"15G of SEBI Act, 1992\"\n    },\n    {\n      \"name\": \"Kestrel Capital Advisors LLP\",\n      \"penalty_inr\": 200000,\n      \"charging_section\": \"15G of SEBI Act, 1992\"\n    }\n  ]\n}",
+   "seconds": 16.74,
+   "output_tokens": 114,
+   "decode_seconds": 11.803
+  },
+  {
+   "id": "synthetic-test-00040",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Urvi Chawla\",\n      \"penalty_inr\": 100000,\n      \"charging_section\": \"15EB of SEBI Act, 1992\"\n    },\n    {\n      \"name\": \"Pinnacle Holdings Limited\",\n      \"penalty_inr\": 800000,\n      \"charging_section\": \"15EB of SEBI Act, 1992\"\n    },\n    {\n      \"name\": \"Kestrel Broking Private Limited\",\n      \"penalty_inr\": 1200000,\n      \"charging_section\": \"15EB of SEBI Act, 1992\"\n    }\n  ]\n}",
+   "seconds": 22.877,
+   "output_tokens": 163,
+   "decode_seconds": 18.281
+  },
+  {
+   "id": "synthetic-test-00041",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Lokesh Vora\",\n      \"penalty_inr\": 300000,\n      \"charging_section\": \"15EB\"\n    },\n    {\n      \"name\": \"Bindu Chawla\",\n      \"penalty_inr\": 300000,\n      \"charging_section\": \"15EB\"\n    }\n  ]\n}",
+   "seconds": 15.313,
+   "output_tokens": 91,
+   "decode_seconds": 10.419
+  },
+  {
+   "id": "synthetic-test-00042",
+   "answer": "{\"noticees\": [{\"name\": \"Riverton Holdings Limited\", \"penalty_inr\": null, \"charging_section\": \"15HB\"}]}",
+   "seconds": 5.97,
+   "output_tokens": 33,
+   "decode_seconds": 4.11
+  },
+  {
+   "id": "synthetic-test-00043",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Riverton Holdings Limited\",\n      \"penalty_inr\": null,\n      \"charging_section\": \"15HB\"\n    },\n    {\n      \"name\": \"Reliance\",\n      \"penalty_inr\": 5000000,\n      \"charging_section\": \"15HB\"\n    },\n    {\n      \"name\": \"Riverton Holdings Limited\",\n      \"penalty_inr\": 100000,\n      \"charging_section\": \"15HB\"\n    }\n  ]\n}",
+   "seconds": 16.943,
+   "output_tokens": 123,
+   "decode_seconds": 13.954
+  },
+  {
+   "id": "synthetic-test-00044",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Prerna Menon\",\n      \"penalty_inr\": 1200000,\n      \"charging_section\": \"15EB of SEBI Act, 1992\"\n    },\n    {\n      \"name\": \"Bindu Chawla\",\n      \"penalty_inr\": 250000,\n      \"charging_section\": \"15EB of SEBI Act, 1992\"\n    },\n    {\n      \"name\": \"Northgate Holdings Limited\",\n      \"penalty_inr\": null,\n      \"charging_section\": null\n    }\n  ]\n}",
+   "seconds": 18.837,
+   "output_tokens": 141,
+   "decode_seconds": 14.07
+  },
+  {
+   "id": "synthetic-test-00045",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Reliance\",\n      \"penalty_inr\": 100000,\n      \"charging_section\": \"15HB\"\n    },\n    {\n      \"name\": \"Meridian Holdings Limited\",\n      \"penalty_inr\": 250000,\n      \"charging_section\": \"15A(a)\"\n    }\n  ]\n}",
+   "seconds": 13.119,
+   "output_tokens": 88,
+   "decode_seconds": 8.804
+  },
+  {
+   "id": "synthetic-test-00046",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Quartz Capital Advisors LLP\",\n      \"penalty_inr\": 300000,\n      \"charging_section\": \"15EB of SEBI Act, 1992\"\n    },\n    {\n      \"name\": \"Quartz Broking Private Limited\",\n      \"penalty_inr\": 100000,\n      \"charging_section\": \"15EB of SEBI Act, 1992\"\n    }\n  ]\n}",
+   "seconds": 18.202,
+   "output_tokens": 112,
+   "decode_seconds": 13.525
+  },
+  {
+   "id": "synthetic-test-00047",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Urvi G Chawla\",\n      \"penalty_inr\": 600000,\n      \"charging_section\": \"15HA\"\n    },\n    {\n      \"name\": \"Urvi G Chawla\",\n      \"penalty_inr\": 2500000,\n      \"charging_section\": \"15EB\"\n    }\n  ]\n}",
+   "seconds": 16.64,
+   "output_tokens": 94,
+   "decode_seconds": 12.413
+  },
+  {
+   "id": "synthetic-test-00048",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Hiral Ghosh\",\n      \"penalty_inr\": null,\n      \"charging_section\": \"15HB\"\n    }\n  ]\n}",
+   "seconds": 8.332,
+   "output_tokens": 44,
+   "decode_seconds": 5.821
+  },
+  {
+   "id": "synthetic-test-00049",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Girish Parikh\",\n      \"penalty_inr\": 1500000,\n      \"charging_section\": \"15HA\"\n    }\n  ]\n}",
+   "seconds": 10.976,
+   "output_tokens": 52,
+   "decode_seconds": 6.936
+  },
+  {
+   "id": "synthetic-test-00050",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Reliance\",\n      \"penalty_inr\": 100000,\n      \"charging_section\": \"15HB\"\n    },\n    {\n      \"name\": \"Meridian Capital Advisors LLP\",\n      \"penalty_inr\": 250000,\n      \"charging_section\": \"15A(b)\"\n    }\n  ]\n}",
+   "seconds": 18.028,
+   "output_tokens": 89,
+   "decode_seconds": 12.327
+  },
+  {
+   "id": "synthetic-test-00051",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Reliance\",\n      \"penalty_inr\": 100000,\n      \"charging_section\": \"15HB\"\n    },\n    {\n      \"name\": \"Mitali Bansal\",\n      \"penalty_inr\": 100000,\n      \"charging_section\": \"15HB\"\n    }\n  ]\n}",
+   "seconds": 16.405,
+   "output_tokens": 88,
+   "decode_seconds": 11.945
+  },
+  {
+   "id": "synthetic-test-00052",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Abhay Menon\",\n      \"penalty_inr\": 100000,\n      \"charging_section\": \"15HB\"\n    },\n    {\n      \"name\": \"Riverton Infra Limited\",\n      \"penalty_inr\": null,\n      \"charging_section\": \"15EB\"\n    }\n  ]\n}",
+   "seconds": 16.474,
+   "output_tokens": 85,
+   "decode_seconds": 11.541
+  },
+  {
+   "id": "synthetic-test-00053",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Reliance\",\n      \"penalty_inr\": 1200000,\n      \"charging_section\": \"15G\"\n    },\n    {\n      \"name\": \"Northgate Broking Private Limited\",\n      \"penalty_inr\": 1000000,\n      \"charging_section\": \"15G\"\n    }\n  ]\n}",
+   "seconds": 15.29,
+   "output_tokens": 91,
+   "decode_seconds": 11.642
+  },
+  {
+   "id": "synthetic-test-00054",
+   "answer": "{\"noticees\": [{\"name\": \"Orchid Capital Advisors LLP\", \"penalty_inr\": null, \"charging_section\": \"15HB\"}]}",
+   "seconds": 5.846,
+   "output_tokens": 34,
+   "decode_seconds": 4.103
+  },
+  {
+   "id": "synthetic-test-00055",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Charu K Kapoor\",\n      \"penalty_inr\": 100000,\n      \"charging_section\": \"15G of SEBI Act, 1992\"\n    },\n    {\n      \"name\": \"Urvi Ghosh\",\n      \"penalty_inr\": 400000,\n      \"charging_section\": \"15G of SEBI Act, 1992\"\n    },\n    {\n      \"name\": \"Kestrel Holdings Limited\",\n      \"penalty_inr\": 14000000,\n      \"charging_section\": \"15G of SEBI Act, 1992\"\n    }\n  ]\n}",
+   "seconds": 27.451,
+   "output_tokens": 161,
+   "decode_seconds": 21.648
+  },
+  {
+   "id": "synthetic-test-00056",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Ekta Menon\",\n      \"penalty_inr\": 100000,\n      \"charging_section\": \"15HB\"\n    }\n  ]\n}",
+   "seconds": 9.868,
+   "output_tokens": 50,
+   "decode_seconds": 6.593
+  },
+  {
+   "id": "synthetic-test-00057",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Shalini Vora\",\n      \"penalty_inr\": 100000,\n      \"charging_section\": \"15A(a)\"\n    }\n  ]\n}",
+   "seconds": 10.767,
+   "output_tokens": 52,
+   "decode_seconds": 6.746
+  },
+  {
+   "id": "synthetic-test-00058",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Northgate Capital Advisors LLP\",\n      \"penalty_inr\": 14000000,\n      \"charging_section\": \"15HB\"\n    }\n  ]\n}",
+   "seconds": 10.884,
+   "output_tokens": 53,
+   "decode_seconds": 6.073
+  },
+  {
+   "id": "synthetic-test-00059",
+   "answer": "{\n  \"noticees\": [\n    {\n      \"name\": \"Bindu V Thakkar\",\n      \"penalty_inr\": 800000,\n      \"charging_section\": \"15EB\"\n    }\n  ]\n}",
+   "seconds": 8.444,
+   "output_tokens": 52,
+   "decode_seconds": 5.158
+  }
+ ]
+}
