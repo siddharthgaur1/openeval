@@ -285,6 +285,9 @@ infra/k8s/up.sh   # needs docker, kind, kubectl
 - **Structured output and quantization** (`bench/extraction_bench.py`): on 60 synthetic extraction tasks, enforcing a JSON
   schema made no measurable difference, because Qwen2.5 1.5B already returned the right shape when asked. 8-bit weights matched fp16
   at over twice the speed. 4-bit got fewer names and amounts right and was slower than 8-bit on this CPU: [results](bench/EXTRACTION.md).
+- **Can the `hallucination` judge be trusted?** (`bench/judge_reliability.py`): with two small local judges and 60 answers labelled by
+  people, neither beat simply calling the longer answer hallucinated, and reordering the passages flipped 10 of 59 and 13 of 43
+  verdicts. Most of those hallucinations are invented details, which this metric does not look for: [results](bench/JUDGE.md).
 
 `.github/workflows/k8s-e2e.yml` deploys all of it and asserts on the outcomes. How it works and why it is built this
 way: [docs/KUBERNETES.md](docs/KUBERNETES.md).

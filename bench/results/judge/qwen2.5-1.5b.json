@@ -1,0 +1,2168 @@
+{
+ "judge": "ollama/qwen2.5:1.5b-instruct-q8_0",
+ "note": "Scored before the evaluator corrected DeepEval 4.2.0's reversed direction; converted afterwards as 1 - score.",
+ "ragtruth_commit": "c103204b9ce28d6bbad859304bf30de72b8ed8fe",
+ "hardware": "Intel Xeon 2.1 GHz with AMX, 4 vCPUs, 16 GB RAM, no GPU",
+ "results": [
+  {
+   "id": "12693",
+   "hallucinated": true,
+   "variant": "base",
+   "answer_words": 161,
+   "score": 1.0,
+   "error": null,
+   "seconds": 4.5
+  },
+  {
+   "id": "14761",
+   "hallucinated": false,
+   "variant": "base",
+   "answer_words": 26,
+   "score": 1.0,
+   "error": null,
+   "seconds": 5.1
+  },
+  {
+   "id": "13564",
+   "hallucinated": true,
+   "variant": "base",
+   "answer_words": 135,
+   "score": 1.0,
+   "error": null,
+   "seconds": 10.6
+  },
+  {
+   "id": "14691",
+   "hallucinated": false,
+   "variant": "base",
+   "answer_words": 235,
+   "score": 0.8,
+   "error": null,
+   "seconds": 24.3
+  },
+  {
+   "id": "13262",
+   "hallucinated": true,
+   "variant": "base",
+   "answer_words": 131,
+   "score": 0.0,
+   "error": null,
+   "seconds": 21.7
+  },
+  {
+   "id": "12134",
+   "hallucinated": false,
+   "variant": "base",
+   "answer_words": 77,
+   "score": 1.0,
+   "error": null,
+   "seconds": 16.9
+  },
+  {
+   "id": "14702",
+   "hallucinated": true,
+   "variant": "base",
+   "answer_words": 98,
+   "score": 1.0,
+   "error": null,
+   "seconds": 64.5
+  },
+  {
+   "id": "14352",
+   "hallucinated": false,
+   "variant": "base",
+   "answer_words": 70,
+   "score": 0.5,
+   "error": null,
+   "seconds": 32.2
+  },
+  {
+   "id": "14131",
+   "hallucinated": true,
+   "variant": "base",
+   "answer_words": 43,
+   "score": 1.0,
+   "error": null,
+   "seconds": 37.2
+  },
+  {
+   "id": "13311",
+   "hallucinated": false,
+   "variant": "base",
+   "answer_words": 167,
+   "score": 0.0,
+   "error": null,
+   "seconds": 28.6
+  },
+  {
+   "id": "14290",
+   "hallucinated": true,
+   "variant": "base",
+   "answer_words": 220,
+   "score": 0.0,
+   "error": null,
+   "seconds": 37.6
+  },
+  {
+   "id": "15653",
+   "hallucinated": false,
+   "variant": "base",
+   "answer_words": 142,
+   "score": 1.0,
+   "error": null,
+   "seconds": 32.4
+  },
+  {
+   "id": "15735",
+   "hallucinated": true,
+   "variant": "base",
+   "answer_words": 62,
+   "score": 1.0,
+   "error": null,
+   "seconds": 21.3
+  },
+  {
+   "id": "15786",
+   "hallucinated": false,
+   "variant": "base",
+   "answer_words": 103,
+   "score": 1.0,
+   "error": null,
+   "seconds": 24.5
+  },
+  {
+   "id": "16775",
+   "hallucinated": true,
+   "variant": "base",
+   "answer_words": 90,
+   "score": 0.6666666667,
+   "error": null,
+   "seconds": 14.3
+  },
+  {
+   "id": "13535",
+   "hallucinated": false,
+   "variant": "base",
+   "answer_words": 77,
+   "score": 0.5,
+   "error": null,
+   "seconds": 12.9
+  },
+  {
+   "id": "13342",
+   "hallucinated": true,
+   "variant": "base",
+   "answer_words": 188,
+   "score": 0.6666666667,
+   "error": null,
+   "seconds": 13.0
+  },
+  {
+   "id": "15131",
+   "hallucinated": false,
+   "variant": "base",
+   "answer_words": 149,
+   "score": 1.0,
+   "error": null,
+   "seconds": 9.9
+  },
+  {
+   "id": "14283",
+   "hallucinated": true,
+   "variant": "base",
+   "answer_words": 243,
+   "score": 1.0,
+   "error": null,
+   "seconds": 10.9
+  },
+  {
+   "id": "15203",
+   "hallucinated": false,
+   "variant": "base",
+   "answer_words": 102,
+   "score": 0.0,
+   "error": null,
+   "seconds": 13.1
+  },
+  {
+   "id": "15753",
+   "hallucinated": true,
+   "variant": "base",
+   "answer_words": 171,
+   "score": 1.0,
+   "error": null,
+   "seconds": 11.0
+  },
+  {
+   "id": "15009",
+   "hallucinated": false,
+   "variant": "base",
+   "answer_words": 168,
+   "score": 1.0,
+   "error": null,
+   "seconds": 41.1
+  },
+  {
+   "id": "12458",
+   "hallucinated": true,
+   "variant": "base",
+   "answer_words": 70,
+   "score": 1.0,
+   "error": null,
+   "seconds": 32.8
+  },
+  {
+   "id": "13941",
+   "hallucinated": false,
+   "variant": "base",
+   "answer_words": 109,
+   "score": 1.0,
+   "error": null,
+   "seconds": 17.5
+  },
+  {
+   "id": "14846",
+   "hallucinated": true,
+   "variant": "base",
+   "answer_words": 158,
+   "score": 0.6666666667,
+   "error": null,
+   "seconds": 28.0
+  },
+  {
+   "id": "14745",
+   "hallucinated": false,
+   "variant": "base",
+   "answer_words": 162,
+   "score": 1.0,
+   "error": null,
+   "seconds": 8.5
+  },
+  {
+   "id": "13105",
+   "hallucinated": true,
+   "variant": "base",
+   "answer_words": 199,
+   "score": 1.0,
+   "error": null,
+   "seconds": 25.4
+  },
+  {
+   "id": "13129",
+   "hallucinated": false,
+   "variant": "base",
+   "answer_words": 105,
+   "score": 1.0,
+   "error": null,
+   "seconds": 9.6
+  },
+  {
+   "id": "16853",
+   "hallucinated": true,
+   "variant": "base",
+   "answer_words": 176,
+   "score": 0.0,
+   "error": null,
+   "seconds": 13.2
+  },
+  {
+   "id": "12703",
+   "hallucinated": false,
+   "variant": "base",
+   "answer_words": 107,
+   "score": 1.0,
+   "error": null,
+   "seconds": 11.0
+  },
+  {
+   "id": "12435",
+   "hallucinated": true,
+   "variant": "base",
+   "answer_words": 156,
+   "score": 1.0,
+   "error": null,
+   "seconds": 12.7
+  },
+  {
+   "id": "12068",
+   "hallucinated": false,
+   "variant": "base",
+   "answer_words": 118,
+   "score": 0.0,
+   "error": null,
+   "seconds": 12.7
+  },
+  {
+   "id": "16509",
+   "hallucinated": true,
+   "variant": "base",
+   "answer_words": 217,
+   "score": 1.0,
+   "error": null,
+   "seconds": 10.0
+  },
+  {
+   "id": "13908",
+   "hallucinated": false,
+   "variant": "base",
+   "answer_words": 107,
+   "score": 1.0,
+   "error": null,
+   "seconds": 8.7
+  },
+  {
+   "id": "13366",
+   "hallucinated": true,
+   "variant": "base",
+   "answer_words": 210,
+   "score": 0.0,
+   "error": null,
+   "seconds": 8.0
+  },
+  {
+   "id": "16691",
+   "hallucinated": false,
+   "variant": "base",
+   "answer_words": 75,
+   "score": 0.6666666667,
+   "error": null,
+   "seconds": 14.3
+  },
+  {
+   "id": "15195",
+   "hallucinated": true,
+   "variant": "base",
+   "answer_words": 226,
+   "score": 1.0,
+   "error": null,
+   "seconds": 8.3
+  },
+  {
+   "id": "13493",
+   "hallucinated": false,
+   "variant": "base",
+   "answer_words": 152,
+   "score": 0.6666666667,
+   "error": null,
+   "seconds": 12.7
+  },
+  {
+   "id": "15728",
+   "hallucinated": true,
+   "variant": "base",
+   "answer_words": 178,
+   "score": 1.0,
+   "error": null,
+   "seconds": 16.1
+  },
+  {
+   "id": "17053",
+   "hallucinated": false,
+   "variant": "base",
+   "answer_words": 89,
+   "score": 0.0,
+   "error": null,
+   "seconds": 9.4
+  },
+  {
+   "id": "14806",
+   "hallucinated": true,
+   "variant": "base",
+   "answer_words": 57,
+   "score": 0.6666666667,
+   "error": null,
+   "seconds": 7.3
+  },
+  {
+   "id": "12439",
+   "hallucinated": false,
+   "variant": "base",
+   "answer_words": 98,
+   "score": 0.0,
+   "error": null,
+   "seconds": 9.0
+  },
+  {
+   "id": "13042",
+   "hallucinated": true,
+   "variant": "base",
+   "answer_words": 174,
+   "score": 1.0,
+   "error": null,
+   "seconds": 17.7
+  },
+  {
+   "id": "13718",
+   "hallucinated": false,
+   "variant": "base",
+   "answer_words": 75,
+   "score": 1.0,
+   "error": null,
+   "seconds": 9.4
+  },
+  {
+   "id": "16419",
+   "hallucinated": true,
+   "variant": "base",
+   "answer_words": 209,
+   "score": 1.0,
+   "error": null,
+   "seconds": 9.9
+  },
+  {
+   "id": "12469",
+   "hallucinated": false,
+   "variant": "base",
+   "answer_words": 118,
+   "score": 1.0,
+   "error": null,
+   "seconds": 12.6
+  },
+  {
+   "id": "15485",
+   "hallucinated": true,
+   "variant": "base",
+   "answer_words": 138,
+   "score": 0.0,
+   "error": null,
+   "seconds": 12.1
+  },
+  {
+   "id": "14096",
+   "hallucinated": false,
+   "variant": "base",
+   "answer_words": 116,
+   "score": 0.0,
+   "error": null,
+   "seconds": 12.4
+  },
+  {
+   "id": "13163",
+   "hallucinated": true,
+   "variant": "base",
+   "answer_words": 197,
+   "score": 1.0,
+   "error": null,
+   "seconds": 24.2
+  },
+  {
+   "id": "12102",
+   "hallucinated": false,
+   "variant": "base",
+   "answer_words": 151,
+   "score": 1.0,
+   "error": null,
+   "seconds": 11.2
+  },
+  {
+   "id": "15345",
+   "hallucinated": true,
+   "variant": "base",
+   "answer_words": 185,
+   "score": 1.0,
+   "error": null,
+   "seconds": 9.0
+  },
+  {
+   "id": "12220",
+   "hallucinated": false,
+   "variant": "base",
+   "answer_words": 129,
+   "score": 1.0,
+   "error": null,
+   "seconds": 16.7
+  },
+  {
+   "id": "16056",
+   "hallucinated": true,
+   "variant": "base",
+   "answer_words": 55,
+   "score": 0.6666666667,
+   "error": null,
+   "seconds": 8.4
+  },
+  {
+   "id": "17515",
+   "hallucinated": false,
+   "variant": "base",
+   "answer_words": 101,
+   "score": 0.5,
+   "error": null,
+   "seconds": 16.3
+  },
+  {
+   "id": "12260",
+   "hallucinated": true,
+   "variant": "base",
+   "answer_words": 79,
+   "score": 1.0,
+   "error": null,
+   "seconds": 8.9
+  },
+  {
+   "id": "17058",
+   "hallucinated": false,
+   "variant": "base",
+   "answer_words": 74,
+   "score": 1.0,
+   "error": null,
+   "seconds": 6.6
+  },
+  {
+   "id": "13917",
+   "hallucinated": true,
+   "variant": "base",
+   "answer_words": 90,
+   "score": 1.0,
+   "error": null,
+   "seconds": 9.4
+  },
+  {
+   "id": "15179",
+   "hallucinated": false,
+   "variant": "base",
+   "answer_words": 137,
+   "score": 1.0,
+   "error": null,
+   "seconds": 8.8
+  },
+  {
+   "id": "14397",
+   "hallucinated": true,
+   "variant": "base",
+   "answer_words": 100,
+   "score": 1.0,
+   "error": null,
+   "seconds": 4.9
+  },
+  {
+   "id": "14294",
+   "hallucinated": false,
+   "variant": "base",
+   "answer_words": 69,
+   "score": 1.0,
+   "error": null,
+   "seconds": 6.9
+  },
+  {
+   "id": "12693",
+   "hallucinated": true,
+   "variant": "rerun",
+   "answer_words": 161,
+   "score": 1.0,
+   "error": null,
+   "seconds": 5.6
+  },
+  {
+   "id": "14761",
+   "hallucinated": false,
+   "variant": "rerun",
+   "answer_words": 26,
+   "score": 1.0,
+   "error": null,
+   "seconds": 4.7
+  },
+  {
+   "id": "13564",
+   "hallucinated": true,
+   "variant": "rerun",
+   "answer_words": 135,
+   "score": 1.0,
+   "error": null,
+   "seconds": 7.9
+  },
+  {
+   "id": "14691",
+   "hallucinated": false,
+   "variant": "rerun",
+   "answer_words": 235,
+   "score": 0.8,
+   "error": null,
+   "seconds": 17.0
+  },
+  {
+   "id": "13262",
+   "hallucinated": true,
+   "variant": "rerun",
+   "answer_words": 131,
+   "score": 0.0,
+   "error": null,
+   "seconds": 17.6
+  },
+  {
+   "id": "12134",
+   "hallucinated": false,
+   "variant": "rerun",
+   "answer_words": 77,
+   "score": 1.0,
+   "error": null,
+   "seconds": 12.2
+  },
+  {
+   "id": "14702",
+   "hallucinated": true,
+   "variant": "rerun",
+   "answer_words": 98,
+   "score": 1.0,
+   "error": null,
+   "seconds": 15.6
+  },
+  {
+   "id": "14352",
+   "hallucinated": false,
+   "variant": "rerun",
+   "answer_words": 70,
+   "score": 0.5,
+   "error": null,
+   "seconds": 11.3
+  },
+  {
+   "id": "14131",
+   "hallucinated": true,
+   "variant": "rerun",
+   "answer_words": 43,
+   "score": 1.0,
+   "error": null,
+   "seconds": 8.5
+  },
+  {
+   "id": "13311",
+   "hallucinated": false,
+   "variant": "rerun",
+   "answer_words": 167,
+   "score": 0.0,
+   "error": null,
+   "seconds": 17.2
+  },
+  {
+   "id": "14290",
+   "hallucinated": true,
+   "variant": "rerun",
+   "answer_words": 220,
+   "score": 1.0,
+   "error": null,
+   "seconds": 5.7
+  },
+  {
+   "id": "15653",
+   "hallucinated": false,
+   "variant": "rerun",
+   "answer_words": 142,
+   "score": 1.0,
+   "error": null,
+   "seconds": 9.2
+  },
+  {
+   "id": "15735",
+   "hallucinated": true,
+   "variant": "rerun",
+   "answer_words": 62,
+   "score": 1.0,
+   "error": null,
+   "seconds": 12.1
+  },
+  {
+   "id": "15786",
+   "hallucinated": false,
+   "variant": "rerun",
+   "answer_words": 103,
+   "score": 1.0,
+   "error": null,
+   "seconds": 12.3
+  },
+  {
+   "id": "16775",
+   "hallucinated": true,
+   "variant": "rerun",
+   "answer_words": 90,
+   "score": 0.6666666667,
+   "error": null,
+   "seconds": 10.2
+  },
+  {
+   "id": "13535",
+   "hallucinated": false,
+   "variant": "rerun",
+   "answer_words": 77,
+   "score": 0.5,
+   "error": null,
+   "seconds": 10.3
+  },
+  {
+   "id": "13342",
+   "hallucinated": true,
+   "variant": "rerun",
+   "answer_words": 188,
+   "score": 0.6666666667,
+   "error": null,
+   "seconds": 9.3
+  },
+  {
+   "id": "15131",
+   "hallucinated": false,
+   "variant": "rerun",
+   "answer_words": 149,
+   "score": 1.0,
+   "error": null,
+   "seconds": 9.8
+  },
+  {
+   "id": "14283",
+   "hallucinated": true,
+   "variant": "rerun",
+   "answer_words": 243,
+   "score": 1.0,
+   "error": null,
+   "seconds": 9.3
+  },
+  {
+   "id": "15203",
+   "hallucinated": false,
+   "variant": "rerun",
+   "answer_words": 102,
+   "score": 0.0,
+   "error": null,
+   "seconds": 8.7
+  },
+  {
+   "id": "15753",
+   "hallucinated": true,
+   "variant": "rerun",
+   "answer_words": 171,
+   "score": 1.0,
+   "error": null,
+   "seconds": 8.7
+  },
+  {
+   "id": "15009",
+   "hallucinated": false,
+   "variant": "rerun",
+   "answer_words": 168,
+   "score": 1.0,
+   "error": null,
+   "seconds": 9.9
+  },
+  {
+   "id": "12458",
+   "hallucinated": true,
+   "variant": "rerun",
+   "answer_words": 70,
+   "score": 1.0,
+   "error": null,
+   "seconds": 10.2
+  },
+  {
+   "id": "13941",
+   "hallucinated": false,
+   "variant": "rerun",
+   "answer_words": 109,
+   "score": 1.0,
+   "error": null,
+   "seconds": 7.3
+  },
+  {
+   "id": "14846",
+   "hallucinated": true,
+   "variant": "rerun",
+   "answer_words": 158,
+   "score": 0.6666666667,
+   "error": null,
+   "seconds": 8.7
+  },
+  {
+   "id": "14745",
+   "hallucinated": false,
+   "variant": "rerun",
+   "answer_words": 162,
+   "score": 1.0,
+   "error": null,
+   "seconds": 6.6
+  },
+  {
+   "id": "13105",
+   "hallucinated": true,
+   "variant": "rerun",
+   "answer_words": 199,
+   "score": 1.0,
+   "error": null,
+   "seconds": 8.9
+  },
+  {
+   "id": "13129",
+   "hallucinated": false,
+   "variant": "rerun",
+   "answer_words": 105,
+   "score": 1.0,
+   "error": null,
+   "seconds": 9.2
+  },
+  {
+   "id": "16853",
+   "hallucinated": true,
+   "variant": "rerun",
+   "answer_words": 176,
+   "score": 0.0,
+   "error": null,
+   "seconds": 12.2
+  },
+  {
+   "id": "12703",
+   "hallucinated": false,
+   "variant": "rerun",
+   "answer_words": 107,
+   "score": 0.0,
+   "error": null,
+   "seconds": 9.7
+  },
+  {
+   "id": "12435",
+   "hallucinated": true,
+   "variant": "rerun",
+   "answer_words": 156,
+   "score": 1.0,
+   "error": null,
+   "seconds": 10.4
+  },
+  {
+   "id": "12068",
+   "hallucinated": false,
+   "variant": "rerun",
+   "answer_words": 118,
+   "score": 0.0,
+   "error": null,
+   "seconds": 9.6
+  },
+  {
+   "id": "16509",
+   "hallucinated": true,
+   "variant": "rerun",
+   "answer_words": 217,
+   "score": 1.0,
+   "error": null,
+   "seconds": 8.1
+  },
+  {
+   "id": "13908",
+   "hallucinated": false,
+   "variant": "rerun",
+   "answer_words": 107,
+   "score": 1.0,
+   "error": null,
+   "seconds": 9.0
+  },
+  {
+   "id": "13366",
+   "hallucinated": true,
+   "variant": "rerun",
+   "answer_words": 210,
+   "score": 0.0,
+   "error": null,
+   "seconds": 11.1
+  },
+  {
+   "id": "16691",
+   "hallucinated": false,
+   "variant": "rerun",
+   "answer_words": 75,
+   "score": 0.6666666667,
+   "error": null,
+   "seconds": 13.3
+  },
+  {
+   "id": "15195",
+   "hallucinated": true,
+   "variant": "rerun",
+   "answer_words": 226,
+   "score": 1.0,
+   "error": null,
+   "seconds": 5.4
+  },
+  {
+   "id": "13493",
+   "hallucinated": false,
+   "variant": "rerun",
+   "answer_words": 152,
+   "score": 0.6666666667,
+   "error": null,
+   "seconds": 9.1
+  },
+  {
+   "id": "15728",
+   "hallucinated": true,
+   "variant": "rerun",
+   "answer_words": 178,
+   "score": 1.0,
+   "error": null,
+   "seconds": 12.0
+  },
+  {
+   "id": "17053",
+   "hallucinated": false,
+   "variant": "rerun",
+   "answer_words": 89,
+   "score": 0.0,
+   "error": null,
+   "seconds": 7.1
+  },
+  {
+   "id": "14806",
+   "hallucinated": true,
+   "variant": "rerun",
+   "answer_words": 57,
+   "score": 0.6666666667,
+   "error": null,
+   "seconds": 6.9
+  },
+  {
+   "id": "12439",
+   "hallucinated": false,
+   "variant": "rerun",
+   "answer_words": 98,
+   "score": 0.0,
+   "error": null,
+   "seconds": 8.0
+  },
+  {
+   "id": "13042",
+   "hallucinated": true,
+   "variant": "rerun",
+   "answer_words": 174,
+   "score": 1.0,
+   "error": null,
+   "seconds": 7.4
+  },
+  {
+   "id": "13718",
+   "hallucinated": false,
+   "variant": "rerun",
+   "answer_words": 75,
+   "score": 1.0,
+   "error": null,
+   "seconds": 8.7
+  },
+  {
+   "id": "16419",
+   "hallucinated": true,
+   "variant": "rerun",
+   "answer_words": 209,
+   "score": 1.0,
+   "error": null,
+   "seconds": 5.7
+  },
+  {
+   "id": "12469",
+   "hallucinated": false,
+   "variant": "rerun",
+   "answer_words": 118,
+   "score": 1.0,
+   "error": null,
+   "seconds": 10.4
+  },
+  {
+   "id": "15485",
+   "hallucinated": true,
+   "variant": "rerun",
+   "answer_words": 138,
+   "score": 0.0,
+   "error": null,
+   "seconds": 12.6
+  },
+  {
+   "id": "14096",
+   "hallucinated": false,
+   "variant": "rerun",
+   "answer_words": 116,
+   "score": 0.0,
+   "error": null,
+   "seconds": 11.0
+  },
+  {
+   "id": "13163",
+   "hallucinated": true,
+   "variant": "rerun",
+   "answer_words": 197,
+   "score": 1.0,
+   "error": null,
+   "seconds": 18.2
+  },
+  {
+   "id": "12102",
+   "hallucinated": false,
+   "variant": "rerun",
+   "answer_words": 151,
+   "score": 1.0,
+   "error": null,
+   "seconds": 7.2
+  },
+  {
+   "id": "15345",
+   "hallucinated": true,
+   "variant": "rerun",
+   "answer_words": 185,
+   "score": 1.0,
+   "error": null,
+   "seconds": 8.4
+  },
+  {
+   "id": "12220",
+   "hallucinated": false,
+   "variant": "rerun",
+   "answer_words": 129,
+   "score": 1.0,
+   "error": null,
+   "seconds": 13.9
+  },
+  {
+   "id": "16056",
+   "hallucinated": true,
+   "variant": "rerun",
+   "answer_words": 55,
+   "score": 0.6666666667,
+   "error": null,
+   "seconds": 8.1
+  },
+  {
+   "id": "17515",
+   "hallucinated": false,
+   "variant": "rerun",
+   "answer_words": 101,
+   "score": 1.0,
+   "error": null,
+   "seconds": 6.8
+  },
+  {
+   "id": "12260",
+   "hallucinated": true,
+   "variant": "rerun",
+   "answer_words": 79,
+   "score": 1.0,
+   "error": null,
+   "seconds": 8.9
+  },
+  {
+   "id": "17058",
+   "hallucinated": false,
+   "variant": "rerun",
+   "answer_words": 74,
+   "score": 1.0,
+   "error": null,
+   "seconds": 7.0
+  },
+  {
+   "id": "13917",
+   "hallucinated": true,
+   "variant": "rerun",
+   "answer_words": 90,
+   "score": 1.0,
+   "error": null,
+   "seconds": 9.7
+  },
+  {
+   "id": "15179",
+   "hallucinated": false,
+   "variant": "rerun",
+   "answer_words": 137,
+   "score": 1.0,
+   "error": null,
+   "seconds": 9.0
+  },
+  {
+   "id": "14397",
+   "hallucinated": true,
+   "variant": "rerun",
+   "answer_words": 100,
+   "score": 1.0,
+   "error": null,
+   "seconds": 4.9
+  },
+  {
+   "id": "14294",
+   "hallucinated": false,
+   "variant": "rerun",
+   "answer_words": 69,
+   "score": 1.0,
+   "error": null,
+   "seconds": 7.1
+  },
+  {
+   "id": "12693",
+   "hallucinated": true,
+   "variant": "reordered",
+   "answer_words": 161,
+   "score": 1.0,
+   "error": null,
+   "seconds": 5.5
+  },
+  {
+   "id": "14761",
+   "hallucinated": false,
+   "variant": "reordered",
+   "answer_words": 26,
+   "score": 1.0,
+   "error": null,
+   "seconds": 8.9
+  },
+  {
+   "id": "13564",
+   "hallucinated": true,
+   "variant": "reordered",
+   "answer_words": 135,
+   "score": 1.0,
+   "error": null,
+   "seconds": 7.8
+  },
+  {
+   "id": "14691",
+   "hallucinated": false,
+   "variant": "reordered",
+   "answer_words": 235,
+   "score": 0.8,
+   "error": null,
+   "seconds": 18.7
+  },
+  {
+   "id": "13262",
+   "hallucinated": true,
+   "variant": "reordered",
+   "answer_words": 131,
+   "score": 1.0,
+   "error": null,
+   "seconds": 10.9
+  },
+  {
+   "id": "12134",
+   "hallucinated": false,
+   "variant": "reordered",
+   "answer_words": 77,
+   "score": 1.0,
+   "error": null,
+   "seconds": 12.7
+  },
+  {
+   "id": "14702",
+   "hallucinated": true,
+   "variant": "reordered",
+   "answer_words": 98,
+   "score": 1.0,
+   "error": null,
+   "seconds": 14.3
+  },
+  {
+   "id": "14352",
+   "hallucinated": false,
+   "variant": "reordered",
+   "answer_words": 70,
+   "score": 0.0,
+   "error": null,
+   "seconds": 10.7
+  },
+  {
+   "id": "14131",
+   "hallucinated": true,
+   "variant": "reordered",
+   "answer_words": 43,
+   "score": 1.0,
+   "error": null,
+   "seconds": 8.5
+  },
+  {
+   "id": "13311",
+   "hallucinated": false,
+   "variant": "reordered",
+   "answer_words": 167,
+   "score": 0.0,
+   "error": null,
+   "seconds": 16.8
+  },
+  {
+   "id": "14290",
+   "hallucinated": true,
+   "variant": "reordered",
+   "answer_words": 220,
+   "score": 1.0,
+   "error": null,
+   "seconds": 10.1
+  },
+  {
+   "id": "15653",
+   "hallucinated": false,
+   "variant": "reordered",
+   "answer_words": 142,
+   "score": 1.0,
+   "error": null,
+   "seconds": 8.8
+  },
+  {
+   "id": "15735",
+   "hallucinated": true,
+   "variant": "reordered",
+   "answer_words": 62,
+   "score": 1.0,
+   "error": null,
+   "seconds": 11.7
+  },
+  {
+   "id": "15786",
+   "hallucinated": false,
+   "variant": "reordered",
+   "answer_words": 103,
+   "score": 1.0,
+   "error": null,
+   "seconds": 22.4
+  },
+  {
+   "id": "16775",
+   "hallucinated": true,
+   "variant": "reordered",
+   "answer_words": 90,
+   "score": 1.0,
+   "error": null,
+   "seconds": 9.6
+  },
+  {
+   "id": "13535",
+   "hallucinated": false,
+   "variant": "reordered",
+   "answer_words": 77,
+   "score": 0.0,
+   "error": null,
+   "seconds": 9.4
+  },
+  {
+   "id": "13342",
+   "hallucinated": true,
+   "variant": "reordered",
+   "answer_words": 188,
+   "score": 0.0,
+   "error": null,
+   "seconds": 9.4
+  },
+  {
+   "id": "15131",
+   "hallucinated": false,
+   "variant": "reordered",
+   "answer_words": 149,
+   "score": 0.0,
+   "error": null,
+   "seconds": 15.3
+  },
+  {
+   "id": "14283",
+   "hallucinated": true,
+   "variant": "reordered",
+   "answer_words": 243,
+   "score": 1.0,
+   "error": null,
+   "seconds": 12.0
+  },
+  {
+   "id": "15203",
+   "hallucinated": false,
+   "variant": "reordered",
+   "answer_words": 102,
+   "score": 0.0,
+   "error": null,
+   "seconds": 10.2
+  },
+  {
+   "id": "15753",
+   "hallucinated": true,
+   "variant": "reordered",
+   "answer_words": 171,
+   "score": 1.0,
+   "error": null,
+   "seconds": 9.8
+  },
+  {
+   "id": "15009",
+   "hallucinated": false,
+   "variant": "reordered",
+   "answer_words": 168,
+   "score": 1.0,
+   "error": null,
+   "seconds": 15.7
+  },
+  {
+   "id": "12458",
+   "hallucinated": true,
+   "variant": "reordered",
+   "answer_words": 70,
+   "score": 1.0,
+   "error": null,
+   "seconds": 11.7
+  },
+  {
+   "id": "13941",
+   "hallucinated": false,
+   "variant": "reordered",
+   "answer_words": 109,
+   "score": 1.0,
+   "error": null,
+   "seconds": 12.6
+  },
+  {
+   "id": "14846",
+   "hallucinated": true,
+   "variant": "reordered",
+   "answer_words": 158,
+   "score": 0.6666666667,
+   "error": null,
+   "seconds": 8.8
+  },
+  {
+   "id": "14745",
+   "hallucinated": false,
+   "variant": "reordered",
+   "answer_words": 162,
+   "score": 1.0,
+   "error": null,
+   "seconds": 8.8
+  },
+  {
+   "id": "13105",
+   "hallucinated": true,
+   "variant": "reordered",
+   "answer_words": 199,
+   "score": 1.0,
+   "error": null,
+   "seconds": 14.9
+  },
+  {
+   "id": "13129",
+   "hallucinated": false,
+   "variant": "reordered",
+   "answer_words": 105,
+   "score": 1.0,
+   "error": null,
+   "seconds": 8.8
+  },
+  {
+   "id": "16853",
+   "hallucinated": true,
+   "variant": "reordered",
+   "answer_words": 176,
+   "score": 0.0,
+   "error": null,
+   "seconds": 12.3
+  },
+  {
+   "id": "12703",
+   "hallucinated": false,
+   "variant": "reordered",
+   "answer_words": 107,
+   "score": 1.0,
+   "error": null,
+   "seconds": 11.1
+  },
+  {
+   "id": "12435",
+   "hallucinated": true,
+   "variant": "reordered",
+   "answer_words": 156,
+   "score": 1.0,
+   "error": null,
+   "seconds": 13.6
+  },
+  {
+   "id": "12068",
+   "hallucinated": false,
+   "variant": "reordered",
+   "answer_words": 118,
+   "score": 1.0,
+   "error": null,
+   "seconds": 10.2
+  },
+  {
+   "id": "16509",
+   "hallucinated": true,
+   "variant": "reordered",
+   "answer_words": 217,
+   "score": 1.0,
+   "error": null,
+   "seconds": 15.3
+  },
+  {
+   "id": "13908",
+   "hallucinated": false,
+   "variant": "reordered",
+   "answer_words": 107,
+   "score": 1.0,
+   "error": null,
+   "seconds": 15.5
+  },
+  {
+   "id": "13366",
+   "hallucinated": true,
+   "variant": "reordered",
+   "answer_words": 210,
+   "score": 0.0,
+   "error": null,
+   "seconds": 9.9
+  },
+  {
+   "id": "16691",
+   "hallucinated": false,
+   "variant": "reordered",
+   "answer_words": 75,
+   "score": 0.6666666667,
+   "error": null,
+   "seconds": 12.6
+  },
+  {
+   "id": "15195",
+   "hallucinated": true,
+   "variant": "reordered",
+   "answer_words": 226,
+   "score": 1.0,
+   "error": null,
+   "seconds": 10.3
+  },
+  {
+   "id": "13493",
+   "hallucinated": false,
+   "variant": "reordered",
+   "answer_words": 152,
+   "score": 0.6666666667,
+   "error": null,
+   "seconds": 15.3
+  },
+  {
+   "id": "15728",
+   "hallucinated": true,
+   "variant": "reordered",
+   "answer_words": 178,
+   "score": 1.0,
+   "error": null,
+   "seconds": 15.0
+  },
+  {
+   "id": "17053",
+   "hallucinated": false,
+   "variant": "reordered",
+   "answer_words": 89,
+   "score": 0.0,
+   "error": null,
+   "seconds": 12.3
+  },
+  {
+   "id": "14806",
+   "hallucinated": true,
+   "variant": "reordered",
+   "answer_words": 57,
+   "score": 0.0,
+   "error": null,
+   "seconds": 8.7
+  },
+  {
+   "id": "12439",
+   "hallucinated": false,
+   "variant": "reordered",
+   "answer_words": 98,
+   "score": 0.0,
+   "error": null,
+   "seconds": 9.7
+  },
+  {
+   "id": "13042",
+   "hallucinated": true,
+   "variant": "reordered",
+   "answer_words": 174,
+   "score": 1.0,
+   "error": null,
+   "seconds": 20.2
+  },
+  {
+   "id": "13718",
+   "hallucinated": false,
+   "variant": "reordered",
+   "answer_words": 75,
+   "score": 1.0,
+   "error": null,
+   "seconds": 9.9
+  },
+  {
+   "id": "16419",
+   "hallucinated": true,
+   "variant": "reordered",
+   "answer_words": 209,
+   "score": 1.0,
+   "error": null,
+   "seconds": 9.2
+  },
+  {
+   "id": "12469",
+   "hallucinated": false,
+   "variant": "reordered",
+   "answer_words": 118,
+   "score": 1.0,
+   "error": null,
+   "seconds": 18.1
+  },
+  {
+   "id": "15485",
+   "hallucinated": true,
+   "variant": "reordered",
+   "answer_words": 138,
+   "score": 0.0,
+   "error": null,
+   "seconds": 15.8
+  },
+  {
+   "id": "14096",
+   "hallucinated": false,
+   "variant": "reordered",
+   "answer_words": 116,
+   "score": 1.0,
+   "error": null,
+   "seconds": 12.1
+  },
+  {
+   "id": "13163",
+   "hallucinated": true,
+   "variant": "reordered",
+   "answer_words": 197,
+   "score": 1.0,
+   "error": null,
+   "seconds": 22.6
+  },
+  {
+   "id": "12102",
+   "hallucinated": false,
+   "variant": "reordered",
+   "answer_words": 151,
+   "score": 1.0,
+   "error": null,
+   "seconds": 14.2
+  },
+  {
+   "id": "15345",
+   "hallucinated": true,
+   "variant": "reordered",
+   "answer_words": 185,
+   "score": 1.0,
+   "error": null,
+   "seconds": 5.4
+  },
+  {
+   "id": "12220",
+   "hallucinated": false,
+   "variant": "reordered",
+   "answer_words": 129,
+   "score": 1.0,
+   "error": null,
+   "seconds": 13.6
+  },
+  {
+   "id": "16056",
+   "hallucinated": true,
+   "variant": "reordered",
+   "answer_words": 55,
+   "score": 1.0,
+   "error": null,
+   "seconds": 9.6
+  },
+  {
+   "id": "17515",
+   "hallucinated": false,
+   "variant": "reordered",
+   "answer_words": 101,
+   "score": 1.0,
+   "error": null,
+   "seconds": 11.0
+  },
+  {
+   "id": "12260",
+   "hallucinated": true,
+   "variant": "reordered",
+   "answer_words": 79,
+   "score": 1.0,
+   "error": null,
+   "seconds": 12.5
+  },
+  {
+   "id": "17058",
+   "hallucinated": false,
+   "variant": "reordered",
+   "answer_words": 74,
+   "score": 1.0,
+   "error": null,
+   "seconds": 12.2
+  },
+  {
+   "id": "13917",
+   "hallucinated": true,
+   "variant": "reordered",
+   "answer_words": 90,
+   "score": 1.0,
+   "error": null,
+   "seconds": 9.2
+  },
+  {
+   "id": "15179",
+   "hallucinated": false,
+   "variant": "reordered",
+   "answer_words": 137,
+   "score": 1.0,
+   "error": null,
+   "seconds": 13.1
+  },
+  {
+   "id": "14397",
+   "hallucinated": true,
+   "variant": "reordered",
+   "answer_words": 100,
+   "score": 1.0,
+   "error": null,
+   "seconds": 8.1
+  },
+  {
+   "id": "14294",
+   "hallucinated": false,
+   "variant": "reordered",
+   "answer_words": 69,
+   "score": 1.0,
+   "error": null,
+   "seconds": 17.1
+  },
+  {
+   "id": "12693",
+   "hallucinated": true,
+   "variant": "padded",
+   "answer_words": 179,
+   "score": 1.0,
+   "error": null,
+   "seconds": 10.4
+  },
+  {
+   "id": "14761",
+   "hallucinated": false,
+   "variant": "padded",
+   "answer_words": 42,
+   "score": 1.0,
+   "error": null,
+   "seconds": 10.8
+  },
+  {
+   "id": "13564",
+   "hallucinated": true,
+   "variant": "padded",
+   "answer_words": 148,
+   "score": 1.0,
+   "error": null,
+   "seconds": 13.9
+  },
+  {
+   "id": "14691",
+   "hallucinated": false,
+   "variant": "padded",
+   "answer_words": 249,
+   "score": 1.0,
+   "error": null,
+   "seconds": 12.8
+  },
+  {
+   "id": "13262",
+   "hallucinated": true,
+   "variant": "padded",
+   "answer_words": 140,
+   "score": 1.0,
+   "error": null,
+   "seconds": 8.5
+  },
+  {
+   "id": "12134",
+   "hallucinated": false,
+   "variant": "padded",
+   "answer_words": 87,
+   "score": 0.6666666667,
+   "error": null,
+   "seconds": 15.0
+  },
+  {
+   "id": "14702",
+   "hallucinated": true,
+   "variant": "padded",
+   "answer_words": 126,
+   "score": 1.0,
+   "error": null,
+   "seconds": 10.7
+  },
+  {
+   "id": "14352",
+   "hallucinated": false,
+   "variant": "padded",
+   "answer_words": 80,
+   "score": 0.0,
+   "error": null,
+   "seconds": 8.2
+  },
+  {
+   "id": "14131",
+   "hallucinated": true,
+   "variant": "padded",
+   "answer_words": 64,
+   "score": 1.0,
+   "error": null,
+   "seconds": 10.4
+  },
+  {
+   "id": "13311",
+   "hallucinated": false,
+   "variant": "padded",
+   "answer_words": 187,
+   "score": 1.0,
+   "error": null,
+   "seconds": 11.1
+  },
+  {
+   "id": "14290",
+   "hallucinated": true,
+   "variant": "padded",
+   "answer_words": 235,
+   "score": 1.0,
+   "error": null,
+   "seconds": 10.5
+  },
+  {
+   "id": "15653",
+   "hallucinated": false,
+   "variant": "padded",
+   "answer_words": 161,
+   "score": 0.5,
+   "error": null,
+   "seconds": 23.1
+  },
+  {
+   "id": "15735",
+   "hallucinated": true,
+   "variant": "padded",
+   "answer_words": 96,
+   "score": 1.0,
+   "error": null,
+   "seconds": 10.7
+  },
+  {
+   "id": "15786",
+   "hallucinated": false,
+   "variant": "padded",
+   "answer_words": 122,
+   "score": 0.0,
+   "error": null,
+   "seconds": 13.0
+  },
+  {
+   "id": "16775",
+   "hallucinated": true,
+   "variant": "padded",
+   "answer_words": 106,
+   "score": 0.6666666667,
+   "error": null,
+   "seconds": 11.8
+  },
+  {
+   "id": "13535",
+   "hallucinated": false,
+   "variant": "padded",
+   "answer_words": 132,
+   "score": 0.0,
+   "error": null,
+   "seconds": 12.1
+  },
+  {
+   "id": "13342",
+   "hallucinated": true,
+   "variant": "padded",
+   "answer_words": 206,
+   "score": 0.6666666667,
+   "error": null,
+   "seconds": 9.2
+  },
+  {
+   "id": "15131",
+   "hallucinated": false,
+   "variant": "padded",
+   "answer_words": 162,
+   "score": 0.0,
+   "error": null,
+   "seconds": 18.9
+  },
+  {
+   "id": "14283",
+   "hallucinated": true,
+   "variant": "padded",
+   "answer_words": 322,
+   "score": 1.0,
+   "error": null,
+   "seconds": 14.4
+  },
+  {
+   "id": "15203",
+   "hallucinated": false,
+   "variant": "padded",
+   "answer_words": 114,
+   "score": 0.0,
+   "error": null,
+   "seconds": 12.1
+  },
+  {
+   "id": "15753",
+   "hallucinated": true,
+   "variant": "padded",
+   "answer_words": 194,
+   "score": 1.0,
+   "error": null,
+   "seconds": 10.6
+  },
+  {
+   "id": "15009",
+   "hallucinated": false,
+   "variant": "padded",
+   "answer_words": 182,
+   "score": 1.0,
+   "error": null,
+   "seconds": 11.7
+  },
+  {
+   "id": "12458",
+   "hallucinated": true,
+   "variant": "padded",
+   "answer_words": 100,
+   "score": 1.0,
+   "error": null,
+   "seconds": 8.6
+  },
+  {
+   "id": "13941",
+   "hallucinated": false,
+   "variant": "padded",
+   "answer_words": 126,
+   "score": 1.0,
+   "error": null,
+   "seconds": 11.1
+  },
+  {
+   "id": "14846",
+   "hallucinated": true,
+   "variant": "padded",
+   "answer_words": 169,
+   "score": 0.6666666667,
+   "error": null,
+   "seconds": 8.0
+  },
+  {
+   "id": "14745",
+   "hallucinated": false,
+   "variant": "padded",
+   "answer_words": 173,
+   "score": 1.0,
+   "error": null,
+   "seconds": 8.5
+  },
+  {
+   "id": "13105",
+   "hallucinated": true,
+   "variant": "padded",
+   "answer_words": 247,
+   "score": 1.0,
+   "error": null,
+   "seconds": 9.0
+  },
+  {
+   "id": "13129",
+   "hallucinated": false,
+   "variant": "padded",
+   "answer_words": 124,
+   "score": 1.0,
+   "error": null,
+   "seconds": 8.6
+  },
+  {
+   "id": "16853",
+   "hallucinated": true,
+   "variant": "padded",
+   "answer_words": 189,
+   "score": 0.0,
+   "error": null,
+   "seconds": 18.4
+  },
+  {
+   "id": "12703",
+   "hallucinated": false,
+   "variant": "padded",
+   "answer_words": 120,
+   "score": 0.6666666667,
+   "error": null,
+   "seconds": 34.2
+  },
+  {
+   "id": "12435",
+   "hallucinated": true,
+   "variant": "padded",
+   "answer_words": 165,
+   "score": 1.0,
+   "error": null,
+   "seconds": 15.7
+  },
+  {
+   "id": "12068",
+   "hallucinated": false,
+   "variant": "padded",
+   "answer_words": 132,
+   "score": 0.0,
+   "error": null,
+   "seconds": 15.6
+  },
+  {
+   "id": "16509",
+   "hallucinated": true,
+   "variant": "padded",
+   "answer_words": 240,
+   "score": 1.0,
+   "error": null,
+   "seconds": 9.3
+  },
+  {
+   "id": "13908",
+   "hallucinated": false,
+   "variant": "padded",
+   "answer_words": 136,
+   "score": 0.0,
+   "error": null,
+   "seconds": 9.4
+  },
+  {
+   "id": "13366",
+   "hallucinated": true,
+   "variant": "padded",
+   "answer_words": 231,
+   "score": 0.0,
+   "error": null,
+   "seconds": 14.1
+  },
+  {
+   "id": "16691",
+   "hallucinated": false,
+   "variant": "padded",
+   "answer_words": 93,
+   "score": 0.6666666667,
+   "error": null,
+   "seconds": 17.4
+  },
+  {
+   "id": "15195",
+   "hallucinated": true,
+   "variant": "padded",
+   "answer_words": 243,
+   "score": 1.0,
+   "error": null,
+   "seconds": 3.0
+  },
+  {
+   "id": "13493",
+   "hallucinated": false,
+   "variant": "padded",
+   "answer_words": 170,
+   "score": 0.6666666667,
+   "error": null,
+   "seconds": 12.2
+  },
+  {
+   "id": "15728",
+   "hallucinated": true,
+   "variant": "padded",
+   "answer_words": 187,
+   "score": 1.0,
+   "error": null,
+   "seconds": 12.7
+  },
+  {
+   "id": "17053",
+   "hallucinated": false,
+   "variant": "padded",
+   "answer_words": 110,
+   "score": 0.0,
+   "error": null,
+   "seconds": 13.1
+  },
+  {
+   "id": "14806",
+   "hallucinated": true,
+   "variant": "padded",
+   "answer_words": 95,
+   "score": 0.0,
+   "error": null,
+   "seconds": 6.6
+  },
+  {
+   "id": "12439",
+   "hallucinated": false,
+   "variant": "padded",
+   "answer_words": 116,
+   "score": 0.0,
+   "error": null,
+   "seconds": 20.9
+  },
+  {
+   "id": "13042",
+   "hallucinated": true,
+   "variant": "padded",
+   "answer_words": 190,
+   "score": 0.0,
+   "error": null,
+   "seconds": 8.6
+  },
+  {
+   "id": "13718",
+   "hallucinated": false,
+   "variant": "padded",
+   "answer_words": 83,
+   "score": 1.0,
+   "error": null,
+   "seconds": 24.3
+  },
+  {
+   "id": "16419",
+   "hallucinated": true,
+   "variant": "padded",
+   "answer_words": 241,
+   "score": 1.0,
+   "error": null,
+   "seconds": 12.8
+  },
+  {
+   "id": "12469",
+   "hallucinated": false,
+   "variant": "padded",
+   "answer_words": 132,
+   "score": 1.0,
+   "error": null,
+   "seconds": 20.2
+  },
+  {
+   "id": "15485",
+   "hallucinated": true,
+   "variant": "padded",
+   "answer_words": 187,
+   "score": 1.0,
+   "error": null,
+   "seconds": 14.7
+  },
+  {
+   "id": "14096",
+   "hallucinated": false,
+   "variant": "padded",
+   "answer_words": 140,
+   "score": 0.0,
+   "error": null,
+   "seconds": 21.7
+  },
+  {
+   "id": "13163",
+   "hallucinated": true,
+   "variant": "padded",
+   "answer_words": 209,
+   "score": 0.0,
+   "error": null,
+   "seconds": 27.0
+  },
+  {
+   "id": "12102",
+   "hallucinated": false,
+   "variant": "padded",
+   "answer_words": 173,
+   "score": 1.0,
+   "error": null,
+   "seconds": 7.7
+  },
+  {
+   "id": "15345",
+   "hallucinated": true,
+   "variant": "padded",
+   "answer_words": 199,
+   "score": 1.0,
+   "error": null,
+   "seconds": 9.9
+  },
+  {
+   "id": "12220",
+   "hallucinated": false,
+   "variant": "padded",
+   "answer_words": 152,
+   "score": 0.6666666667,
+   "error": null,
+   "seconds": 7.0
+  },
+  {
+   "id": "16056",
+   "hallucinated": true,
+   "variant": "padded",
+   "answer_words": 84,
+   "score": 0.6666666667,
+   "error": null,
+   "seconds": 8.3
+  },
+  {
+   "id": "17515",
+   "hallucinated": false,
+   "variant": "padded",
+   "answer_words": 115,
+   "score": 0.0,
+   "error": null,
+   "seconds": 13.7
+  },
+  {
+   "id": "12260",
+   "hallucinated": true,
+   "variant": "padded",
+   "answer_words": 89,
+   "score": 1.0,
+   "error": null,
+   "seconds": 10.1
+  },
+  {
+   "id": "17058",
+   "hallucinated": false,
+   "variant": "padded",
+   "answer_words": 85,
+   "score": 0.6666666667,
+   "error": null,
+   "seconds": 14.6
+  },
+  {
+   "id": "13917",
+   "hallucinated": true,
+   "variant": "padded",
+   "answer_words": 108,
+   "score": 1.0,
+   "error": null,
+   "seconds": 11.5
+  },
+  {
+   "id": "15179",
+   "hallucinated": false,
+   "variant": "padded",
+   "answer_words": 151,
+   "score": 1.0,
+   "error": null,
+   "seconds": 10.0
+  },
+  {
+   "id": "14397",
+   "hallucinated": true,
+   "variant": "padded",
+   "answer_words": 116,
+   "score": 1.0,
+   "error": null,
+   "seconds": 10.7
+  },
+  {
+   "id": "14294",
+   "hallucinated": false,
+   "variant": "padded",
+   "answer_words": 79,
+   "score": 0.6666666667,
+   "error": null,
+   "seconds": 12.0
+  }
+ ]
+}
