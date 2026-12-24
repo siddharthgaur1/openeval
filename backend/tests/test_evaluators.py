@@ -1,4 +1,7 @@
+import json
 from unittest.mock import patch
+
+import pytest
 
 from evaluators.exact_match import ExactMatchEvaluator, F1Evaluator
 from evaluators.faithfulness import FaithfulnessEvaluator
@@ -29,6 +32,15 @@ def test_faithfulness_no_context_returns_perfect_score():
 
 def test_hallucination_no_context_returns_zero():
     assert HallucinationEvaluator().score(input="q", output="a", expected_output=None, context=None, judge_model="x") == 0.0
+
+
+@pytest.mark.parametrize("verdicts,expected", [(["yes", "yes"], 0.0), (["no", "yes"], 0.5), (["no", "no"], 1.0)])
+@patch("evaluators.deepeval_llm.LiteLLMDeepEvalModel.generate")
+def test_hallucination_score_is_the_share_of_contradicted_documents(mock_generate, verdicts, expected):
+    """Runs the real DeepEval metric, so an upgrade that changes its direction fails here."""
+    mock_generate.return_value = json.dumps({"verdicts": [{"verdict": v, "reason": "r"} for v in verdicts]})
+    score = HallucinationEvaluator().score(input="q", output="a", expected_output=None, context="one\n---\ntwo", judge_model="x")
+    assert score == expected
 
 
 @patch("evaluators.faithfulness.FaithfulnessMetric")
