@@ -32,53 +32,64 @@ export default function DatasetsPage() {
 
   return (
     <div className="space-y-8">
-      <h1 className="text-xl font-semibold">Datasets</h1>
+      <h1 className="font-display text-3xl">Datasets</h1>
 
       <form
         onSubmit={(e) => {
           e.preventDefault();
           createFromCsv.mutate();
         }}
-        className="flex flex-wrap items-end gap-3 rounded border border-slate-800 p-4"
+        className="flex flex-wrap items-end gap-3 rounded-lg border border-line p-4"
       >
         <div>
-          <label className="block text-xs text-slate-400 mb-1">Name</label>
-          <input value={name} onChange={(e) => setName(e.target.value)} required className="rounded border border-slate-800 bg-slate-900 px-3 py-2" />
+          <label className="block text-xs text-muted mb-1">Name</label>
+          <input
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            required
+            className="rounded-lg border border-line bg-raised px-3 py-2"
+          />
         </div>
         <div>
-          <label className="block text-xs text-slate-400 mb-1">CSV/JSONL file (optional)</label>
+          <label className="block text-xs text-muted mb-1">CSV/JSONL file (optional)</label>
           <input type="file" accept=".csv,.jsonl" onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="text-sm" />
         </div>
-        <button disabled={createFromCsv.isPending} type="submit" className="rounded bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 px-4 py-2 text-sm font-medium">
+        <button
+          disabled={createFromCsv.isPending}
+          type="submit"
+          className="rounded-lg bg-accent text-ground hover:bg-accent/85 disabled:opacity-50 px-4 py-2 text-sm font-medium"
+        >
           {createFromCsv.isPending ? "Creating..." : "Create dataset"}
         </button>
         {formError && <p className="text-red-400 text-sm">{formError}</p>}
       </form>
 
-      <table className="w-full text-sm">
-        <thead>
-          <tr className="text-left text-slate-400 border-b border-slate-800">
-            <th className="py-2">Name</th>
-            <th>Version</th>
-            <th>Rows</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
-          {datasets?.map((d) => (
-            <tr key={d.id} className="border-b border-slate-900">
-              <td className="py-2">{d.name}</td>
-              <td>v{d.version}</td>
-              <td>{d.row_count}</td>
-              <td>
-                <button className="underline text-indigo-400" onClick={() => setSelectedId(selectedId === d.id ? null : d.id)}>
-                  {selectedId === d.id ? "Hide rows" : "View rows"}
-                </button>
-              </td>
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="text-left text-muted border-b border-line">
+              <th className="py-2">Name</th>
+              <th>Version</th>
+              <th>Rows</th>
+              <th></th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {datasets?.map((d) => (
+              <tr key={d.id} className="border-b border-line/60">
+                <td className="py-2">{d.name}</td>
+                <td>v{d.version}</td>
+                <td>{d.row_count}</td>
+                <td>
+                  <button className="underline text-accent" onClick={() => setSelectedId(selectedId === d.id ? null : d.id)}>
+                    {selectedId === d.id ? "Hide rows" : "View rows"}
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
       {selectedId && <DatasetDetail datasetId={selectedId} />}
     </div>
@@ -97,10 +108,14 @@ function DatasetDetail({ datasetId }: { datasetId: string }) {
   });
 
   return (
-    <div className="space-y-4 rounded border border-slate-800 p-4">
+    <div className="space-y-4 rounded-lg border border-line p-4">
       <div className="flex items-center gap-3">
-        <h2 className="font-medium">Rows</h2>
-        <select value={mode} onChange={(e) => setMode(e.target.value as "variation" | "adversarial")} className="rounded border border-slate-800 bg-slate-900 px-2 py-1 text-sm">
+        <h2 className="font-display text-lg">Rows</h2>
+        <select
+          value={mode}
+          onChange={(e) => setMode(e.target.value as "variation" | "adversarial")}
+          className="rounded-lg border border-line bg-raised px-2 py-1 text-sm"
+        >
           <option value="variation">Variation</option>
           <option value="adversarial">Adversarial</option>
         </select>
@@ -110,9 +125,13 @@ function DatasetDetail({ datasetId }: { datasetId: string }) {
           max={100}
           value={count}
           onChange={(e) => setCount(Number(e.target.value))}
-          className="w-20 rounded border border-slate-800 bg-slate-900 px-2 py-1 text-sm"
+          className="w-20 rounded-lg border border-line bg-raised px-2 py-1 text-sm"
         />
-        <button disabled={generate.isPending} onClick={() => generate.mutate()} className="rounded bg-slate-800 hover:bg-slate-700 px-3 py-1 text-sm">
+        <button
+          disabled={generate.isPending}
+          onClick={() => generate.mutate()}
+          className="rounded-lg bg-line hover:bg-edge px-3 py-1 text-sm"
+        >
           {generate.isPending ? "Generating..." : "Generate synthetic rows (new version)"}
         </button>
       </div>
@@ -121,24 +140,26 @@ function DatasetDetail({ datasetId }: { datasetId: string }) {
       {isLoading ? (
         <p>Loading rows...</p>
       ) : (
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="text-left text-slate-400 border-b border-slate-800">
-              <th className="py-2">Input</th>
-              <th>Expected output</th>
-              <th>Context</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows?.map((r) => (
-              <tr key={r.id} className="border-b border-slate-900 align-top">
-                <td className="py-2 max-w-xs whitespace-pre-wrap">{r.input}</td>
-                <td className="max-w-xs whitespace-pre-wrap">{r.expected_output ?? "-"}</td>
-                <td className="max-w-xs whitespace-pre-wrap">{r.context ?? "-"}</td>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="text-left text-muted border-b border-line">
+                <th className="py-2">Input</th>
+                <th>Expected output</th>
+                <th>Context</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {rows?.map((r) => (
+                <tr key={r.id} className="border-b border-line/60 align-top">
+                  <td className="py-2 max-w-xs whitespace-pre-wrap">{r.input}</td>
+                  <td className="max-w-xs whitespace-pre-wrap">{r.expected_output ?? "-"}</td>
+                  <td className="max-w-xs whitespace-pre-wrap">{r.context ?? "-"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   );
