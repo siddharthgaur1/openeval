@@ -8,7 +8,7 @@ import { api } from "@/lib/api";
 const STATUS_COLOR: Record<string, string> = {
   completed: "text-emerald-400",
   running: "text-amber-400",
-  pending: "text-slate-400",
+  pending: "text-muted",
   failed: "text-red-400",
 };
 
@@ -68,7 +68,7 @@ export default function EvalsPage() {
 
   return (
     <div className="space-y-8">
-      <h1 className="text-xl font-semibold">Eval Runs</h1>
+      <h1 className="font-display text-3xl">Eval runs</h1>
 
       <form
         onSubmit={(e) => {
@@ -79,11 +79,21 @@ export default function EvalsPage() {
           }
           create.mutate();
         }}
-        className="space-y-3 rounded border border-slate-800 p-4"
+        className="space-y-3 rounded-lg border border-line p-4"
       >
         <div className="flex flex-wrap gap-3">
-          <input placeholder="Run name" value={name} onChange={(e) => setName(e.target.value)} className="rounded border border-slate-800 bg-slate-900 px-3 py-2" />
-          <select value={datasetId} onChange={(e) => setDatasetId(e.target.value)} required className="rounded border border-slate-800 bg-slate-900 px-3 py-2">
+          <input
+            placeholder="Run name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            className="rounded-lg border border-line bg-raised px-3 py-2"
+          />
+          <select
+            value={datasetId}
+            onChange={(e) => setDatasetId(e.target.value)}
+            required
+            className="rounded-lg border border-line bg-raised px-3 py-2"
+          >
             <option value="">Select dataset...</option>
             {datasets?.map((d) => (
               <option key={d.id} value={d.id}>
@@ -91,7 +101,11 @@ export default function EvalsPage() {
               </option>
             ))}
           </select>
-          <select value={promptId} onChange={(e) => setPromptId(e.target.value)} className="rounded border border-slate-800 bg-slate-900 px-3 py-2">
+          <select
+            value={promptId}
+            onChange={(e) => setPromptId(e.target.value)}
+            className="rounded-lg border border-line bg-raised px-3 py-2"
+          >
             <option value="">No prompt template</option>
             {prompts?.map((p) => (
               <option key={p.id} value={p.id}>
@@ -99,7 +113,13 @@ export default function EvalsPage() {
               </option>
             ))}
           </select>
-          <input placeholder="Target model" required value={targetModel} onChange={(e) => setTargetModel(e.target.value)} className="rounded border border-slate-800 bg-slate-900 px-3 py-2" />
+          <input
+            placeholder="Target model"
+            required
+            value={targetModel}
+            onChange={(e) => setTargetModel(e.target.value)}
+            className="rounded-lg border border-line bg-raised px-3 py-2"
+          />
         </div>
         <div className="flex flex-wrap gap-3 text-sm">
           {AVAILABLE_METRICS.map((m) => (
@@ -113,47 +133,65 @@ export default function EvalsPage() {
             </label>
           ))}
         </div>
-        <p className="text-xs text-slate-400">
-          The 7 trajectory_* metrics are not listed: they score an agent trajectory JSON, and this form scores the target model&apos;s plain completion.
+        <p className="text-xs text-muted">
+          The 7 trajectory_* metrics are not listed: they score an agent trajectory JSON, and this form scores the target model&apos;s plain
+          completion.
         </p>
-        <button disabled={create.isPending} type="submit" className="rounded bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 px-4 py-2 text-sm font-medium">
+        <button
+          disabled={create.isPending}
+          type="submit"
+          className="rounded-lg bg-accent text-ground hover:bg-accent/85 disabled:opacity-50 px-4 py-2 text-sm font-medium"
+        >
           {create.isPending ? "Starting..." : "Run eval"}
         </button>
         {formError && <p className="text-red-400 text-sm">{formError}</p>}
       </form>
 
-      <table className="w-full text-sm">
-        <thead>
-          <tr className="text-left text-slate-400 border-b border-slate-800">
-            <th className="py-2">Name</th>
-            <th>Status</th>
-            <th>Target model</th>
-            <th>Rows</th>
-            <th>Avg scores</th>
-            <th>Cost</th>
-          </tr>
-        </thead>
-        <tbody>
-          {runs?.map((r) => (
-            <tr key={r.id} className="border-b border-slate-900">
-              <td className="py-2">
-                <Link href={`/evals/${r.id}`} className="underline">{r.name}</Link>
-              </td>
-              <td className={STATUS_COLOR[r.status] || ""}>{r.status}</td>
-              <td>{r.target_model}</td>
-              <td>{r.summary.row_count ?? "-"}</td>
-              <td>
-                {r.summary.avg_scores
-                  ? Object.entries(r.summary.avg_scores)
-                      .map(([k, v]) => `${k}: ${v.toFixed(2)}`)
-                      .join(", ")
-                  : "-"}
-              </td>
-              <td>{r.summary.total_cost_usd != null ? `$${r.summary.total_cost_usd.toFixed(4)}` : "-"}</td>
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="text-left text-muted border-b border-line">
+              <th className="py-2">Name</th>
+              <th>Status</th>
+              <th>Target model</th>
+              <th>Rows</th>
+              <th>Avg scores</th>
+              <th>Cost</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {runs?.map((r) => (
+              <tr key={r.id} className="border-b border-line/60">
+                <td className="py-2">
+                  <Link href={`/evals/${r.id}`} className="underline">
+                    {r.name}
+                  </Link>
+                </td>
+                <td className={STATUS_COLOR[r.status] || ""}>{r.status}</td>
+                <td>{r.target_model}</td>
+                <td>{r.summary.row_count ?? "-"}</td>
+                <td>
+                  {r.summary.avg_scores
+                    ? Object.entries(r.summary.avg_scores).map(([k, v]) => (
+                        <div key={k} className="flex items-center gap-3 py-0.5 text-xs">
+                          <span className="w-32 truncate text-muted">{k}</span>
+                          <span className="h-1.5 w-20 rounded-full bg-line">
+                            <span
+                              className="block h-full rounded-full bg-accent"
+                              style={{ width: `${Math.min(Math.max(v, 0), 1) * 100}%` }}
+                            />
+                          </span>
+                          {v.toFixed(2)}
+                        </div>
+                      ))
+                    : "-"}
+                </td>
+                <td>{r.summary.total_cost_usd != null ? `$${r.summary.total_cost_usd.toFixed(4)}` : "-"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
-import { ResponsiveContainer, Line, LineChart } from "recharts";
+import { Area, AreaChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Stat } from "@/components/Stat";
 import { api } from "@/lib/api";
+import { formatMs } from "@/lib/format";
 
 export default function Home() {
   const { data: traces, isLoading: tracesLoading } = useQuery({ queryKey: ["traces", "__all__"], queryFn: () => api.traces({}) });
@@ -26,74 +28,85 @@ export default function Home() {
   const costTrend = Object.entries(cost?.by_day ?? {}).map(([day, usd]) => ({ day, usd }));
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold">OpenEval</h1>
-        <p className="text-slate-400">Self-hostable LLM evaluation & observability.</p>
+        <h1 className="font-display text-3xl">Overview</h1>
+        <p className="mt-2 text-muted">What your LLM calls cost, how fast they are, and how often they fail.</p>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <Stat label="Traces today" value={today.length} />
         <Stat label="Traces this week" value={week.length} />
         <Stat label="Error rate" value={`${errorRate.toFixed(1)}%`} />
-        <Stat label="p95 latency" value={`${stats?.p95_latency_ms.toFixed(0) ?? 0}ms`} />
+        <Stat label="p95 latency" value={formatMs(stats?.p95_latency_ms ?? 0)} />
       </div>
 
-      <section className="space-y-3">
-        <h2 className="font-medium">Cost trend</h2>
-        <div className="h-40">
-          <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={costTrend}>
-              <Line type="monotone" dataKey="usd" stroke="#818cf8" strokeWidth={2} dot={false} />
-            </LineChart>
-          </ResponsiveContainer>
+      <section className="rounded-xl border border-line bg-raised p-5">
+        <div className="mb-4 flex items-baseline justify-between gap-4">
+          <h2 className="font-display text-lg">Cost per day</h2>
+          <Link href="/analytics" className="text-sm text-accent hover:underline">
+            Cost and latency in detail
+          </Link>
         </div>
-        <Link href="/analytics" className="text-indigo-400 underline text-sm">
-          Full cost & latency analytics →
-        </Link>
+        {costTrend.length === 0 ? (
+          <p className="text-sm text-muted">No calls traced yet. Send one with the SDK and it shows up here.</p>
+        ) : (
+          <div className="h-56">
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={costTrend} margin={{ left: 0, right: 8, top: 8 }}>
+                <XAxis dataKey="day" stroke="#94A3A0" fontSize={12} tickLine={false} axisLine={false} />
+                <YAxis stroke="#94A3A0" fontSize={12} tickLine={false} axisLine={false} width={64} tickFormatter={(v) => `$${v}`} />
+                <Tooltip
+                  contentStyle={{ background: "#10171A", border: "1px solid #1E2A2B", borderRadius: 8 }}
+                  formatter={(v) => [`$${Number(v).toFixed(4)}`, "Cost"]}
+                />
+                <Area
+                  type="monotone"
+                  dataKey="usd"
+                  stroke="#5EEAD4"
+                  strokeWidth={2}
+                  fill="#5EEAD4"
+                  fillOpacity={0.12}
+                  dot={costTrend.length < 3}
+                />
+              </AreaChart>
+            </ResponsiveContainer>
+          </div>
+        )}
       </section>
 
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div className="space-y-3">
-          <h2 className="font-medium">Top models by usage</h2>
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="space-y-3 rounded-xl border border-line bg-raised p-5">
+          <h2 className="font-display text-lg">Most used models</h2>
           <ul className="text-sm space-y-1">
             {topModels.map(([model, count]) => (
-              <li key={model} className="flex justify-between border-b border-slate-900 py-1">
-                <span>{model}</span>
-                <span className="text-slate-400">{count}</span>
+              <li key={model} className="py-2">
+                <div className="flex justify-between">
+                  <span>{model}</span>
+                  <span className="tabular-nums text-muted">{count}</span>
+                </div>
+                <div className="mt-2 h-1.5 rounded-full bg-line">
+                  <div className="h-full rounded-full bg-accent" style={{ width: `${(count / topModels[0][1]) * 100}%` }} />
+                </div>
               </li>
             ))}
           </ul>
         </div>
-        <div className="space-y-3">
-          <h2 className="font-medium">Recent eval runs</h2>
+        <div className="space-y-3 rounded-xl border border-line bg-raised p-5">
+          <h2 className="font-display text-lg">Recent eval runs</h2>
           <ul className="text-sm space-y-1">
             {(runs ?? []).slice(0, 5).map((r) => (
-              <li key={r.id} className="flex justify-between border-b border-slate-900 py-1">
+              <li key={r.id} className="flex justify-between border-b border-line/60 py-2.5">
                 <Link href={`/evals/${r.id}`} className="underline">
                   {r.name}
                 </Link>
-                <span className="text-slate-400">{r.status}</span>
+                <span className="text-muted">{r.status}</span>
               </li>
             ))}
-            {(runs ?? []).length === 0 && <li className="text-slate-500">No eval runs yet.</li>}
+            {(runs ?? []).length === 0 && <li className="text-muted">No eval runs yet.</li>}
           </ul>
         </div>
       </section>
-
-      <div className="flex gap-4 text-sm">
-        <Link href="/traces" className="underline">View traces</Link>
-        <Link href="/evals" className="underline">View eval runs</Link>
-      </div>
-    </div>
-  );
-}
-
-function Stat({ label, value }: { label: string; value: string | number }) {
-  return (
-    <div className="rounded border border-slate-800 p-4">
-      <div className="text-slate-400 text-xs">{label}</div>
-      <div className="text-lg font-semibold">{value}</div>
     </div>
   );
 }
