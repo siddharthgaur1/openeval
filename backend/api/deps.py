@@ -6,7 +6,7 @@ from core.config import settings
 from core.database import get_db
 from core.security import decode_access_token, verify_api_key
 from models.user import APIKey, User
-from services.demo_service import GUEST_EMAIL
+from services.demo_service import GUEST_ID
 from services.rate_limit import check_rate_limit
 
 bearer_scheme = HTTPBearer(auto_error=False)
@@ -61,7 +61,7 @@ def get_current_user(
             raise HTTPException(status.HTTP_403_FORBIDDEN, "This action requires an admin-scoped API key")
 
     # Some writes, such as creating an API key, need no project role, so the viewer role alone is not enough.
-    is_guest = user.email == GUEST_EMAIL
+    is_guest = user.id == GUEST_ID
     if is_guest and request.method not in ("GET", "HEAD"):
         raise HTTPException(status.HTTP_403_FORBIDDEN, "The guest demo is read-only. Create an account to make changes.")
 

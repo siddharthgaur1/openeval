@@ -13,7 +13,7 @@ from core.security import (
 )
 from models.user import APIKey, User
 from schemas.auth import APIKeyCreate, APIKeyOut, Token, UserCreate, UserLogin, UserOut
-from services.demo_service import GUEST_EMAIL, ensure_guest
+from services.demo_service import ensure_guest
 from services.organization_service import provision_default_workspace
 
 router = APIRouter(prefix="/auth", tags=["auth"])
@@ -21,7 +21,7 @@ router = APIRouter(prefix="/auth", tags=["auth"])
 
 @router.post("/register", response_model=Token, status_code=status.HTTP_201_CREATED)
 def register(payload: UserCreate, db: Session = Depends(get_db)):
-    if payload.email == GUEST_EMAIL or db.query(User).filter(User.email == payload.email).first():
+    if db.query(User).filter(User.email == payload.email).first():
         raise HTTPException(status.HTTP_409_CONFLICT, "Email already registered")
     user = User(email=payload.email, hashed_password=hash_password(payload.password))
     db.add(user)

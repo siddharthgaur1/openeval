@@ -6,6 +6,7 @@ eight questions with both prompts on 2026-12-25, and the answers below are what 
 
 import random
 import secrets
+import uuid
 from datetime import datetime, timedelta, timezone
 
 from sqlalchemy import func
@@ -24,7 +25,8 @@ from models.user import User
 from services.eval_service import run_eval_row
 from services.organization_service import get_default_project
 
-GUEST_EMAIL = "guest@example.com"
+# Users can choose their email but not their id, so only _seed can create this account.
+GUEST_ID = uuid.UUID("00000000-0000-4000-8000-000000000001")
 
 # (question, expected answer, shop policy)
 _QA = [
@@ -87,14 +89,14 @@ _MODELS = [
 
 def ensure_guest(db: Session) -> User:
     """The guest user, created with its sample project on first use. Commits."""
-    if not db.query(User.id).filter(User.email == GUEST_EMAIL).first():
+    if not db.query(User.id).filter(User.id == GUEST_ID).first():
         try:
             _seed(db)
             db.commit()
         except IntegrityError:  # another request created the guest first
             db.rollback()
     # The lock stops two requests from both moving the dates.
-    guest = db.query(User).filter(User.email == GUEST_EMAIL).with_for_update().one()
+    guest = db.query(User).filter(User.id == GUEST_ID).with_for_update().one()
     _keep_recent(db, get_default_project(db, guest))
     db.commit()
     return guest
@@ -109,8 +111,8 @@ def _keep_recent(db: Session, project: Project) -> None:
 
 
 def _seed(db: Session) -> None:
-    # Nobody knows this password: the only way in is POST /auth/guest.
-    guest = User(email=GUEST_EMAIL, hashed_password=hash_password(secrets.token_urlsafe(32)))
+    # Nobody knows this password: the only way in is POST /auth/guest. The random email cannot clash with a real account.
+    guest = User(id=GUEST_ID, email=f"guest-{secrets.token_hex(8)}@example.com", hashed_password=hash_password(secrets.token_urlsafe(32)))
     org = Organization(name="Sample shop")
     db.add_all([guest, org])
     db.flush()
