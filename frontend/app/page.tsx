@@ -10,8 +10,8 @@ import { formatMs } from "@/lib/format";
 export default function Home() {
   const { data: traces, isLoading: tracesLoading } = useQuery({ queryKey: ["traces", "__all__"], queryFn: () => api.traces({}) });
   const { data: stats, isLoading: statsLoading } = useQuery({ queryKey: ["trace-stats"], queryFn: api.traceStats });
-  const { data: cost } = useQuery({ queryKey: ["analytics-cost"], queryFn: api.costAnalytics });
-  const { data: runs } = useQuery({ queryKey: ["eval-runs"], queryFn: api.evalRuns });
+  const { data: cost, error: costError } = useQuery({ queryKey: ["analytics-cost"], queryFn: api.costAnalytics });
+  const { data: runs, error: runsError } = useQuery({ queryKey: ["eval-runs"], queryFn: api.evalRuns });
 
   if (tracesLoading || statsLoading) return <p>Loading overview...</p>;
 
@@ -48,7 +48,9 @@ export default function Home() {
             Cost and latency in detail
           </Link>
         </div>
-        {costTrend.length === 0 ? (
+        {!cost ? (
+          <p className="text-sm text-muted">{costError ? "Could not load the cost per day." : "Loading..."}</p>
+        ) : costTrend.length === 0 ? (
           <p className="text-sm text-muted">No calls traced yet. Send one with the SDK and it shows up here.</p>
         ) : (
           <div className="h-56">
@@ -103,7 +105,8 @@ export default function Home() {
                 <span className="text-muted">{r.status}</span>
               </li>
             ))}
-            {(runs ?? []).length === 0 && <li className="text-muted">No eval runs yet.</li>}
+            {!runs && <li className="text-muted">{runsError ? "Could not load eval runs." : "Loading..."}</li>}
+            {runs?.length === 0 && <li className="text-muted">No eval runs yet.</li>}
           </ul>
         </div>
       </section>
