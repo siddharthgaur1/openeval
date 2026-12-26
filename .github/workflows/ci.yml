@@ -45,7 +45,7 @@ jobs:
           token=$(curl -fs -X POST localhost:10000/api/auth/guest | jq -r .access_token)
           auth="Authorization: Bearer $token"
           project=$(curl -fs localhost:10000/api/projects/default -H "$auth" | jq -r .id)
-          test "$(curl -fs "localhost:10000/api/traces?project_id=$project" -H "$auth" | jq length)" -ge 100
+          test "$(curl -fs "localhost:10000/api/traces?project_id=$project&limit=200" -H "$auth" | jq length)" = 140
           test "$(curl -fs "localhost:10000/api/evals?project_id=$project" -H "$auth" | jq length)" = 2
           test "$(status localhost:10000/api/auth/api-keys -H "$auth" -H 'Content-Type: application/json' -d '{"name":"x"}')" = 403
           test "$(status localhost:10000/api/organizations -H "$auth" -H 'Content-Type: application/json' -d '{"name":"x"}')" = 403
