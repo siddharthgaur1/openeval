@@ -2,6 +2,7 @@ import "./globals.css";
 import type { Metadata } from "next";
 import { Providers } from "@/lib/providers";
 import { NavBar } from "@/components/NavBar";
+import { GuestBanner } from "@/components/GuestBanner";
 import { WakeBanner } from "@/components/WakeBanner";
 
 export const metadata: Metadata = {
@@ -20,6 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="bg-ground text-ink min-h-screen">
         <Providers>
           <WakeBanner />
+          <GuestBanner />
           <div className="lg:flex">
             <NavBar />
             <main className="mx-auto w-full min-w-0 max-w-6xl px-5 py-8 lg:px-10 lg:py-10">{children}</main>

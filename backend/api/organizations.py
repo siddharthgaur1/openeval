@@ -18,6 +18,7 @@ from schemas.organization import (
     ProjectOut,
     UpdateMemberRoleRequest,
 )
+from services.demo_service import GUEST_EMAIL
 from services.organization_service import check_membership_change
 
 router = APIRouter(prefix="/organizations", tags=["organizations"])
@@ -50,7 +51,7 @@ def invite_member(organization_id: UUID, payload: InviteMemberRequest, db: Sessi
     _authorize(caller_membership.role, None, payload.role, 0, False)
 
     invitee = db.query(User).filter(User.email == payload.email).first()
-    if not invitee:
+    if not invitee or invitee.email == GUEST_EMAIL:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "No user with that email - they must register first")
 
     if get_membership(db, invitee.id, organization_id):

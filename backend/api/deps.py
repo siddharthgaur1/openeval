@@ -6,6 +6,7 @@ from core.config import settings
 from core.database import get_db
 from core.security import decode_access_token, verify_api_key
 from models.user import APIKey, User
+from services.demo_service import GUEST_EMAIL
 from services.rate_limit import check_rate_limit
 
 bearer_scheme = HTTPBearer(auto_error=False)
@@ -59,7 +60,14 @@ def get_current_user(
         if request.url.path.startswith(_ADMIN_ONLY_PREFIXES) and api_key_scope != "admin":
             raise HTTPException(status.HTTP_403_FORBIDDEN, "This action requires an admin-scoped API key")
 
-    allowed, remaining = check_rate_limit(str(user.id), limit=settings.rate_limit_per_minute, window_seconds=60)
+    # Some writes, such as creating an API key, need no project role, so the viewer role alone is not enough.
+    is_guest = user.email == GUEST_EMAIL
+    if is_guest and request.method not in ("GET", "HEAD"):
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "The guest demo is read-only. Create an account to make changes.")
+
+    # ponytail: all guests share one limit, so a busy one can slow the rest. Key it by IP if that happens.
+    limit = settings.rate_limit_per_minute * (10 if is_guest else 1)
+    allowed, remaining = check_rate_limit(str(user.id), limit=limit, window_seconds=60)
     if not allowed:
         raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "Rate limit exceeded")
 
