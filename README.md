@@ -15,7 +15,7 @@ one `docker compose up`, no vendor lock-in. Also runs on
 
 ![Walkthrough of the live OpenEval app](docs/screenshots/walkthrough.gif)
 
-*Walkthrough of the live free-tier deployment from a freshly registered account (sign-up, dashboard, traces, datasets, prompts, eval runs, analytics) — captured 2026-09-13.*
+*A local instance, captured 2026-12-25. The 140 traces are generated sample data. The two eval runs are real: `qwen2.5:1.5b` on Ollama answered 8 support questions with two versions of a prompt.*
 
 ## Live Demo
 
@@ -34,9 +34,11 @@ There's no shared demo login — sign up for your own account from the app; it's
 |---|---|
 | ![Overview dashboard](docs/screenshots/overview.png) | ![Trace explorer with filters and cost/latency stats](docs/screenshots/traces.png) |
 
-| Eval runs (the form offers 17 of the 24 built-in metrics — all but the 7 `trajectory_*` ones, which score agent-trajectory JSON rather than a plain completion; this screenshot predates the 5 deterministic additions) |
-|---|
-| ![Eval run creation form with its metric checkboxes](docs/screenshots/eval-runs.png) |
+| Eval runs | Comparing two prompt versions |
+|---|---|
+| ![Eval run form with its metric checkboxes, and two finished runs](docs/screenshots/eval-runs.png) | ![Experiment comparison with per-metric and per-row score changes against the baseline](docs/screenshots/experiment.png) |
+
+The eval form offers 17 of the 24 built-in metrics: all but the 7 `trajectory_*` ones, which score agent-trajectory JSON rather than a plain completion.
 
 ## Architecture
 

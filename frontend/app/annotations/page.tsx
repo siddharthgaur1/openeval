@@ -7,7 +7,7 @@ import { api, KappaResult } from "@/lib/api";
 export default function AnnotationsPage() {
   return (
     <div className="space-y-10">
-      <h1 className="text-xl font-semibold">Human Evaluation</h1>
+      <h1 className="font-display text-3xl">Human Evaluation</h1>
       <AssignForm />
       <MyQueue />
       <KappaCalculator />
@@ -23,7 +23,13 @@ function AssignForm() {
   const { data: members } = useQuery({ queryKey: ["org-members"], queryFn: api.orgMembers });
 
   const assign = useMutation({
-    mutationFn: () => api.assignAnnotation(traceId, userId, { criteria: criteria.split(",").map((c) => c.trim()).filter(Boolean) }),
+    mutationFn: () =>
+      api.assignAnnotation(traceId, userId, {
+        criteria: criteria
+          .split(",")
+          .map((c) => c.trim())
+          .filter(Boolean),
+      }),
     onSuccess: () => {
       setOk(true);
       setTraceId("");
@@ -37,15 +43,25 @@ function AssignForm() {
         setOk(false);
         assign.mutate();
       }}
-      className="flex flex-wrap items-end gap-3 rounded border border-slate-800 p-4"
+      className="flex flex-wrap items-end gap-3 rounded-lg border border-line p-4"
     >
       <div>
-        <label className="block text-xs text-slate-400 mb-1">Trace ID</label>
-        <input value={traceId} onChange={(e) => setTraceId(e.target.value)} required className="rounded border border-slate-800 bg-slate-900 px-3 py-2 w-72" />
+        <label className="block text-xs text-muted mb-1">Trace ID</label>
+        <input
+          value={traceId}
+          onChange={(e) => setTraceId(e.target.value)}
+          required
+          className="rounded-lg border border-line bg-raised px-3 py-2 w-72"
+        />
       </div>
       <div>
-        <label className="block text-xs text-slate-400 mb-1">Assign to</label>
-        <select value={userId} onChange={(e) => setUserId(e.target.value)} required className="rounded border border-slate-800 bg-slate-900 px-3 py-2 w-72">
+        <label className="block text-xs text-muted mb-1">Assign to</label>
+        <select
+          value={userId}
+          onChange={(e) => setUserId(e.target.value)}
+          required
+          className="rounded-lg border border-line bg-raised px-3 py-2 w-72"
+        >
           <option value="" disabled>
             Select a teammate...
           </option>
@@ -57,10 +73,18 @@ function AssignForm() {
         </select>
       </div>
       <div>
-        <label className="block text-xs text-slate-400 mb-1">Rubric criteria (comma-separated)</label>
-        <input value={criteria} onChange={(e) => setCriteria(e.target.value)} className="rounded border border-slate-800 bg-slate-900 px-3 py-2 w-72" />
+        <label className="block text-xs text-muted mb-1">Rubric criteria (comma-separated)</label>
+        <input
+          value={criteria}
+          onChange={(e) => setCriteria(e.target.value)}
+          className="rounded-lg border border-line bg-raised px-3 py-2 w-72"
+        />
       </div>
-      <button disabled={assign.isPending} type="submit" className="rounded bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 px-4 py-2 text-sm font-medium">
+      <button
+        disabled={assign.isPending}
+        type="submit"
+        className="rounded-lg bg-accent text-ground hover:bg-accent/85 disabled:opacity-50 px-4 py-2 text-sm font-medium"
+      >
         {assign.isPending ? "Assigning..." : "Assign for review"}
       </button>
       {ok && <span className="text-emerald-400 text-sm">Assigned.</span>}
@@ -86,10 +110,15 @@ function MyQueue() {
 
   return (
     <div className="space-y-4">
-      <h2 className="font-medium">My review queue</h2>
-      {queue?.length === 0 && <p className="text-slate-400 text-sm">Nothing assigned to you.</p>}
+      <h2 className="font-display text-lg">My review queue</h2>
+      {queue?.length === 0 && <p className="text-muted text-sm">Nothing assigned to you.</p>}
       {queue?.map((item, i) => (
-        <AnnotationItem key={item.id} item={item} trace={traceQueries[i]?.data} onDone={() => queryClient.invalidateQueries({ queryKey: ["annotation-queue"] })} />
+        <AnnotationItem
+          key={item.id}
+          item={item}
+          trace={traceQueries[i]?.data}
+          onDone={() => queryClient.invalidateQueries({ queryKey: ["annotation-queue"] })}
+        />
       ))}
     </div>
   );
@@ -114,12 +143,12 @@ function AnnotationItem({
   });
 
   return (
-    <div className="space-y-3 rounded border border-slate-800 p-4">
-      <div className="text-xs text-slate-500">Trace {item.trace_id}</div>
+    <div className="space-y-3 rounded-lg border border-line p-4">
+      <div className="text-xs text-muted">Trace {item.trace_id}</div>
       {trace && (
         <div className="grid grid-cols-2 gap-4 text-sm">
-          <pre className="whitespace-pre-wrap rounded bg-slate-900 p-2">{trace.prompt}</pre>
-          <pre className="whitespace-pre-wrap rounded bg-slate-900 p-2">{trace.response}</pre>
+          <pre className="whitespace-pre-wrap rounded-lg bg-raised p-2">{trace.prompt}</pre>
+          <pre className="whitespace-pre-wrap rounded-lg bg-raised p-2">{trace.response}</pre>
         </div>
       )}
       {item.status === "completed" ? (
@@ -128,19 +157,28 @@ function AnnotationItem({
         <div className="flex flex-wrap items-end gap-3">
           {criteria.map((c) => (
             <div key={c}>
-              <label className="block text-xs text-slate-400 mb-1">{c} (1-5)</label>
+              <label className="block text-xs text-muted mb-1">{c} (1-5)</label>
               <input
                 type="number"
                 min={1}
                 max={5}
                 value={scores[c] ?? ""}
                 onChange={(e) => setScores({ ...scores, [c]: Number(e.target.value) })}
-                className="w-20 rounded border border-slate-800 bg-slate-900 px-2 py-1"
+                className="w-20 rounded-lg border border-line bg-raised px-2 py-1"
               />
             </div>
           ))}
-          <input placeholder="Comment (optional)" value={comment} onChange={(e) => setComment(e.target.value)} className="flex-1 rounded border border-slate-800 bg-slate-900 px-3 py-2" />
-          <button disabled={submit.isPending} onClick={() => submit.mutate()} className="rounded bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 px-4 py-2 text-sm font-medium">
+          <input
+            placeholder="Comment (optional)"
+            value={comment}
+            onChange={(e) => setComment(e.target.value)}
+            className="flex-1 rounded-lg border border-line bg-raised px-3 py-2"
+          />
+          <button
+            disabled={submit.isPending}
+            onClick={() => submit.mutate()}
+            className="rounded-lg bg-accent text-ground hover:bg-accent/85 disabled:opacity-50 px-4 py-2 text-sm font-medium"
+          >
             Submit
           </button>
         </div>
@@ -162,16 +200,20 @@ function KappaCalculator() {
   });
 
   return (
-    <div className="space-y-3 rounded border border-slate-800 p-4">
-      <h2 className="font-medium">Inter-annotator agreement (Cohen's kappa)</h2>
+    <div className="space-y-3 rounded-lg border border-line p-4">
+      <h2 className="font-display text-lg">Inter-annotator agreement (Cohen's kappa)</h2>
       <div className="flex flex-wrap items-end gap-3">
         <div>
-          <label className="block text-xs text-slate-400 mb-1">Criterion</label>
-          <input value={criterion} onChange={(e) => setCriterion(e.target.value)} className="rounded border border-slate-800 bg-slate-900 px-3 py-2" />
+          <label className="block text-xs text-muted mb-1">Criterion</label>
+          <input
+            value={criterion}
+            onChange={(e) => setCriterion(e.target.value)}
+            className="rounded-lg border border-line bg-raised px-3 py-2"
+          />
         </div>
         <div>
-          <label className="block text-xs text-slate-400 mb-1">Annotator A</label>
-          <select value={a} onChange={(e) => setA(e.target.value)} className="rounded border border-slate-800 bg-slate-900 px-3 py-2 w-64">
+          <label className="block text-xs text-muted mb-1">Annotator A</label>
+          <select value={a} onChange={(e) => setA(e.target.value)} className="rounded-lg border border-line bg-raised px-3 py-2 w-64">
             <option value="">Select...</option>
             {members?.map((m) => (
               <option key={m.user_id} value={m.user_id}>
@@ -181,8 +223,8 @@ function KappaCalculator() {
           </select>
         </div>
         <div>
-          <label className="block text-xs text-slate-400 mb-1">Annotator B</label>
-          <select value={b} onChange={(e) => setB(e.target.value)} className="rounded border border-slate-800 bg-slate-900 px-3 py-2 w-64">
+          <label className="block text-xs text-muted mb-1">Annotator B</label>
+          <select value={b} onChange={(e) => setB(e.target.value)} className="rounded-lg border border-line bg-raised px-3 py-2 w-64">
             <option value="">Select...</option>
             {members?.map((m) => (
               <option key={m.user_id} value={m.user_id}>
@@ -191,7 +233,11 @@ function KappaCalculator() {
             ))}
           </select>
         </div>
-        <button disabled={compute.isPending} onClick={() => compute.mutate()} className="rounded bg-slate-800 hover:bg-slate-700 px-4 py-2 text-sm">
+        <button
+          disabled={compute.isPending}
+          onClick={() => compute.mutate()}
+          className="rounded-lg bg-line hover:bg-edge px-4 py-2 text-sm"
+        >
           Compute
         </button>
       </div>
