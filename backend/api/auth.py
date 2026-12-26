@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
 from api.deps import get_current_user
+from core.config import settings
 from core.database import get_db
 from core.security import (
     create_access_token,
@@ -12,6 +13,7 @@ from core.security import (
 )
 from models.user import APIKey, User
 from schemas.auth import APIKeyCreate, APIKeyOut, Token, UserCreate, UserLogin, UserOut
+from services.demo_service import ensure_guest
 from services.organization_service import provision_default_workspace
 
 router = APIRouter(prefix="/auth", tags=["auth"])
@@ -36,6 +38,18 @@ def login(payload: UserLogin, db: Session = Depends(get_db)):
     if not user or not verify_password(payload.password, user.hashed_password):
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Invalid email or password")
     return Token(access_token=create_access_token(str(user.id)))
+
+
+@router.get("/guest")
+def guest_enabled():
+    return {"enabled": settings.demo_guest}
+
+
+@router.post("/guest", response_model=Token)
+def guest_login(db: Session = Depends(get_db)):
+    if not settings.demo_guest:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "The guest demo is not enabled")
+    return Token(access_token=create_access_token(str(ensure_guest(db).id)))
 
 
 @router.get("/me", response_model=UserOut)

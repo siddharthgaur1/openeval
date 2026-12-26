@@ -13,6 +13,9 @@ class Settings(BaseSettings):
     # Webhook URLs come from users, so by default they can't reach this server's own network.
     webhook_allow_private_urls: bool = False
 
+    # Lets anyone open a read-only project of sample data without an account (POST /auth/guest).
+    demo_guest: bool = False
+
     class Config:
         env_file = ".env"
 

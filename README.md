@@ -26,7 +26,7 @@ Hosted on Render's free tier, so an idle backend has to cold-start: on 2026-09-1
 
 [`uptime.yml`](.github/workflows/uptime.yml) checks both every six hours and opens an issue labelled `demo-down` if either stays silent for 8 minutes. GitHub pauses scheduled workflows after 60 days without repository activity, so re-enable it in the Actions tab if that happens.
 
-There's no shared demo login — sign up for your own account from the app; it's a real registration against a live Postgres instance, not a mock.
+**Explore the demo** on the login page opens a sample project without an account. It is read-only: the traces are generated, and the two eval runs are real. To send your own traces, register; accounts are stored in a live Postgres database. On your own server the guest view is off unless you set `DEMO_GUEST=true`.
 
 ## Screenshots
 

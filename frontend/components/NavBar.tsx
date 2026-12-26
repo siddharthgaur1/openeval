@@ -33,6 +33,7 @@ export function NavBar() {
 
   function logout() {
     window.localStorage.removeItem("openeval_token");
+    window.localStorage.removeItem("openeval_guest");
     router.push("/login");
   }
 

@@ -1,30 +1,40 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 
 export default function LoginPage() {
-  const router = useRouter();
   const [mode, setMode] = useState<"login" | "register">("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  async function submit(e: React.FormEvent) {
-    e.preventDefault();
+  // Shown until the server says otherwise, because a sleeping demo server takes minutes to answer.
+  const [guestEnabled, setGuestEnabled] = useState(true);
+  useEffect(() => {
+    api.guestEnabled().then((r) => setGuestEnabled(r.enabled), () => {});
+  }, []);
+
+  async function enter(getToken: () => Promise<{ access_token: string }>, guest: boolean) {
     setBusy(true);
     setError(null);
     try {
-      const { access_token } = mode === "login" ? await api.login(email, password) : await api.register(email, password);
+      const { access_token } = await getToken();
       window.localStorage.setItem("openeval_token", access_token);
-      router.push("/");
+      if (guest) window.localStorage.setItem("openeval_guest", "1");
+      else window.localStorage.removeItem("openeval_guest");
+      // A full page load, so nothing cached for the previous account is left.
+      window.location.href = "/";
     } catch (err) {
       setError((err as Error).message);
-    } finally {
       setBusy(false);
     }
+  }
+
+  function submit(e: React.FormEvent) {
+    e.preventDefault();
+    enter(() => (mode === "login" ? api.login(email, password) : api.register(email, password)), false);
   }
 
   return (
@@ -37,6 +47,18 @@ export default function LoginPage() {
         <p className="mt-5 text-muted">
           Trace every LLM call, score it with 24 built-in evaluators, and fail the pull request when quality drops.
         </p>
+        {guestEnabled && (
+          <div className="mt-8">
+            <button
+              disabled={busy}
+              onClick={() => enter(api.guest, true)}
+              className="rounded-lg bg-accent px-5 py-2.5 font-medium text-ground hover:bg-accent/85 disabled:opacity-50"
+            >
+              {busy ? "Opening..." : "Explore the demo"}
+            </button>
+            <p className="mt-3 text-sm text-muted">No account needed. Sample data, read-only.</p>
+          </div>
+        )}
       </div>
       <div className="space-y-6 rounded-xl border border-line bg-raised p-7">
         <h1 className="font-display text-2xl">{mode === "login" ? "Log in" : "Create an account"}</h1>
@@ -63,7 +85,9 @@ export default function LoginPage() {
           <button
             disabled={busy}
             type="submit"
-            className="w-full rounded-lg bg-accent text-ground hover:bg-accent/85 disabled:opacity-50 py-2 font-medium"
+            className={`w-full rounded-lg disabled:opacity-50 py-2 font-medium ${
+              guestEnabled ? "border border-line hover:bg-line" : "bg-accent text-ground hover:bg-accent/85"
+            }`}
           >
             {busy ? "Please wait..." : mode === "login" ? "Log in" : "Register"}
           </button>

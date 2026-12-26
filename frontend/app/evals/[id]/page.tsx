@@ -112,7 +112,7 @@ export default function EvalRunDetailPage() {
                         ) : null,
                       )}
                     </td>
-                    <td>{formatMs(result.latency_ms)}</td>
+                    <td>{result.latency_ms ? formatMs(result.latency_ms) : "–"}</td>
                     <td>${result.cost_usd.toFixed(4)}</td>
                   </tr>
                 ))}

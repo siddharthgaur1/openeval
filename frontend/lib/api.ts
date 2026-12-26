@@ -21,7 +21,13 @@ export async function apiFetch<T>(path: string, options: RequestInit = {}): Prom
   }
   if (!res.ok) {
     const text = await res.text();
-    throw new Error(`API error ${res.status}: ${text}`);
+    let detail: unknown;
+    try {
+      detail = JSON.parse(text).detail;
+    } catch {
+      // not JSON, e.g. a proxy's error page
+    }
+    throw new Error(typeof detail === "string" ? detail : `API error ${res.status}: ${text}`);
   }
   if (res.status === 204) return undefined as T;
   return res.json();
@@ -218,6 +224,8 @@ export const api = {
     apiFetch<{ access_token: string }>("/auth/login", { method: "POST", body: JSON.stringify({ email, password }) }),
   register: (email: string, password: string) =>
     apiFetch<{ access_token: string }>("/auth/register", { method: "POST", body: JSON.stringify({ email, password }) }),
+  guestEnabled: () => apiFetch<{ enabled: boolean }>("/auth/guest"),
+  guest: () => apiFetch<{ access_token: string }>("/auth/guest", { method: "POST" }),
   myProjects: () => apiFetch<Project[]>("/projects"),
   defaultProject: () => apiFetch<Project>("/projects/default"),
 
